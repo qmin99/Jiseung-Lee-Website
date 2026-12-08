@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko" class="scroll-smooth">
   <head>
+    <!-- 방문자 분석 (Google Analytics 4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JGXLW0TPQN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-JGXLW0TPQN");
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>하이컨셉픽쳐스 High Concept Pictures | 영화 제작 · 영화 워크샵 · 대표 이지승</title>
@@ -2390,6 +2398,7 @@
             });
 
             if (response.ok) {
+              window.gtag && gtag("event", "generate_lead", { method: "contact_form" });
               submitBtn.classList.remove(
                 "opacity-70",
                 "hover:bg-brand-gold",
@@ -2960,6 +2969,7 @@
       ffCards.addEventListener('click', (e) => {
         const card = e.target.closest('.ff-card');
         if (!card) return;
+        window.gtag && gtag('event', 'film_open', { film: card.dataset.id, from: 'cards' });
         ffScroller.scrollTo({ left: card.offsetLeft - (ffScroller.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
         ffOpen(card.dataset.id);
       });
@@ -2967,6 +2977,7 @@
       ff$('ff-jump-list').addEventListener('click', (e) => {
         const b = e.target.closest('.ff-jump-btn');
         if (!b || b.dataset.id === (ffCurrent && ffCurrent.id)) return;
+        window.gtag && gtag('event', 'film_open', { film: b.dataset.id, from: 'other_works' });
         const card = ffCards.querySelector(`[data-id="${b.dataset.id}"]`);
         if (card) ffScroller.scrollTo({ left: card.offsetLeft - (ffScroller.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
         ffOpen(b.dataset.id);
@@ -2984,6 +2995,17 @@
 
       ffDrawer.inert = true;
       ffOpen(moviesData[0].id);
+    </script>
+    <script>
+      // 방문자 분석: 워크샵 신청·인스타그램 링크 클릭을 위치와 함께 기록
+      document.addEventListener("click", function (e) {
+        const a = e.target.closest("a[href]");
+        if (!a || !window.gtag) return;
+        const href = a.getAttribute("href");
+        const where = a.closest("#navbar") ? "nav" : a.closest("#hero") ? "hero" : a.closest("#academy") ? "workshop" : a.closest("footer") ? "footer" : "page";
+        if (/linktr\.ee|forms\.gle/.test(href)) gtag("event", "apply_click", { location: where, link_url: href });
+        else if (/instagram\.com/.test(href)) gtag("event", "instagram_click", { location: where });
+      });
     </script>
   </body>
 </html>

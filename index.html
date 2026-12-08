@@ -48,7 +48,7 @@
             "@type": "Organization",
             "@id": "https://highconceptpictures.co.kr/#hcp",
             "name": "하이컨셉픽쳐스",
-            "alternateName": ["High Concept Pictures", "Highconcept Pictures", "(주)하이컨셉픽쳐스"],
+            "alternateName": ["High Concept Pictures", "Highconcept Pictures", "(주)하이컨셉픽쳐스", "하이컨셉 픽쳐스", "하이콘셉트 픽처스"],
             "url": "https://highconceptpictures.co.kr/",
             "logo": "https://highconceptpictures.co.kr/hcp_logo_circle.png",
             "founder": { "@id": "https://highconceptpictures.co.kr/#person" },
@@ -190,7 +190,19 @@
       #logo-fly { position: fixed; z-index: 10000; pointer-events: none; }
       .logo-box { position: relative; width: 100%; aspect-ratio: 1116 / 680; }
       .logo-box .part, .logo-box .wrap, #logo-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .logo-box img.part { opacity: 0; }
+      .logo-box .part { opacity: 0; }
+      /* 불꽃: 점선 조각이 아래로 흐름 (줄마다 속도·간격을 달리해 자연스럽게) */
+      #p-flame .fl1 { stroke-dasharray: 64 20; animation: flameFlow1 2.4s linear infinite; }
+      #p-flame .fl2 { stroke-dasharray: 46 18; animation: flameFlow2 2.9s linear infinite; }
+      #p-flame .fl3 { stroke-dasharray: 72 22; animation: flameFlow3 2.1s linear infinite; }
+      @keyframes flameFlow1 { to { stroke-dashoffset: -84; } }
+      @keyframes flameFlow2 { to { stroke-dashoffset: -64; } }
+      @keyframes flameFlow3 { to { stroke-dashoffset: -94; } }
+      #p-flame .flame-glow { opacity: 0.35; animation: flameGlow 3.6s ease-in-out infinite alternate; }
+      @keyframes flameGlow { to { opacity: 0.7; } }
+      @media (prefers-reduced-motion: reduce) {
+        #p-flame .fl, #p-flame .flame-glow { animation: none; }
+      }
       .logo-box .wrap img { position: absolute; inset: 0; width: 100%; height: 100%; }
       #w-high { clip-path: inset(28.5% 0 52.6% 0); }
       #w-concept { clip-path: inset(52.2% 0 29.2% 0); }
@@ -531,7 +543,24 @@
           <img id="logo-glow" src="hcp_logo_lineart@4x.png" alt="" />
           <img class="part" id="p-cloud-l" src="hcp_logo_parts/cloud-l.png" alt="" />
           <img class="part" id="p-cloud-r" src="hcp_logo_parts/cloud-r.png" alt="" />
-          <img class="part" id="p-flame" src="hcp_logo_parts/flame.png" alt="" />
+          <!-- 로켓 불꽃: 위에서 아래로 천천히 흘러내리고, 아래로 갈수록 흐려짐 -->
+          <svg class="part" id="p-flame" viewBox="0 0 1116 680" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="flameFade" x1="0" y1="452" x2="0" y2="668" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#fff" />
+                <stop offset="0.5" stop-color="#fff" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+              <mask id="flameMask" maskUnits="userSpaceOnUse" x="770" y="440" width="140" height="240">
+                <rect x="770" y="440" width="140" height="240" fill="url(#flameFade)" />
+              </mask>
+              <filter id="flameGlow" x="-100%" y="-20%" width="300%" height="140%"><feGaussianBlur stdDeviation="9" /></filter>
+            </defs>
+            <g mask="url(#flameMask)" fill="none" stroke="#42a0de" stroke-linecap="round">
+              <g class="flame-glow" filter="url(#flameGlow)" stroke-width="16"><line x1="803" y1="458" x2="803" y2="640"/><line x1="839" y1="458" x2="839" y2="600"/><line x1="874" y1="458" x2="874" y2="662"/></g>
+              <g stroke-width="12"><line class="fl fl1" x1="803" y1="458" x2="803" y2="640"/><line class="fl fl2" x1="839" y1="458" x2="839" y2="600"/><line class="fl fl3" x1="874" y1="458" x2="874" y2="662"/></g>
+            </g>
+          </svg>
           <img class="part" id="p-rocket" src="hcp_logo_parts/rocket.png" alt="" />
           <img class="part" id="p-planet" src="hcp_logo_parts/planet.png" alt="" />
           <img class="part" id="p-x" src="hcp_logo_parts/x.png" alt="" />
@@ -667,6 +696,10 @@
             FOUNDER & CEO
           </h3>
           <h2 class="font-serif text-3xl md:text-4xl font-light">대표 이지승</h2>
+          <p class="mt-8 max-w-2xl mx-auto font-sans text-[14.5px] md:text-[15px] font-light leading-[1.9] text-[#a8a8a8] break-keep">
+            하이컨셉픽쳐스(High Concept Pictures)의 이름은 영화 용어 ‘하이 컨셉(하이콘셉트, High Concept)’에서 왔습니다.
+            한 줄만 들어도 보고 싶어지는 강한 이야기. 그런 영화를 기획하고 만들고, 그 방법을 현장에서 가르칩니다.
+          </p>
         </div>
         <div
           class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start"
@@ -2223,7 +2256,7 @@
           HIGH CONCEPT PICTURES
         </h2>
         <p class="font-serif text-sm text-brand-muted mb-8">
-          하이컨셉픽쳐스 · 대표 이지승 Lee Ji-seung
+          (주)하이컨셉픽쳐스 High Concept Pictures · 대표 이지승
         </p>
         <address class="not-italic mb-8 flex flex-col sm:flex-row justify-center gap-x-10 gap-y-3 font-sans text-[12.5px] text-brand-light/55 break-keep">
           <span><span class="font-cinzel text-[10.5px] tracking-[0.2em] text-brand-gold/70 mr-2">Head Office</span>서울특별시 강남구 선릉로141길 18-8, 2층</span>
@@ -2264,8 +2297,8 @@
 
         // 조립이 끝난 로고가 계속 살아 있게: 로켓 호버, 불꽃 일렁임, 장식 둥실
         function startIdle() {
-          gsap.to("#p-rocket, #p-flame", { yPercent: -1.2, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
-          gsap.to("#p-flame", { scaleY: "random(0.8, 1.04)", opacity: "random(0.75, 1)", duration: 0.09, repeat: -1, repeatRefresh: true, ease: "none" });
+          gsap.to("#p-rocket, #p-flame", { yPercent: -1.4, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
+          gsap.to("#p-flame", { scaleY: 1.06, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
           gsap.to("#p-planet", { yPercent: 1, rotation: 4, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
           gsap.to("#p-x", { rotation: "+=360", duration: 9, ease: "none", repeat: -1 });
           gsap.to("#p-o", { yPercent: -1.4, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
@@ -2284,7 +2317,7 @@
         // 움직임 줄이기 설정이면 로딩 없이 바로 첫 화면
         if (reduceMotion) {
           overlay.remove();
-          gsap.set(".logo-box img.part", { opacity: 1 });
+          gsap.set(".logo-box .part", { opacity: 1 });
           settleLogo();
           gsap.set(".hero-stills img:first-child", { opacity: 0.55 });
           return;

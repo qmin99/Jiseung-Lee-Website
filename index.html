@@ -2163,7 +2163,7 @@
           <div class="lg:col-span-6 lg:pl-14 lg:border-l border-white/[0.07]">
             <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">Apply</h3>
             <div class="flex flex-col sm:flex-row gap-3">
-              <a href="https://forms.gle/vcGbjaEEcdh1XQGTA" target="_blank" rel="noopener noreferrer"
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-3 bg-brand-gold text-brand-black font-sans text-[13px] tracking-[0.12em] px-7 py-3.5 rounded-[2px] hover:bg-[#d4b273] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] transition-colors">
                 수강 신청하기
                 <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg>
@@ -3036,7 +3036,7 @@
         if (!a || !window.gtag) return;
         const href = a.getAttribute("href");
         const where = a.closest("#navbar") ? "nav" : a.closest("#hero") ? "hero" : a.closest("#academy") ? "workshop" : a.closest("footer") ? "footer" : "page";
-        if (/linktr\.ee|forms\.gle/.test(href)) gtag("event", "apply_click", { location: where, link_url: href });
+        if (/linktr\.ee|forms\.gle|docs\.google\.com\/forms/.test(href)) gtag("event", "apply_click", { location: where, link_url: href });
         else if (/instagram\.com/.test(href)) gtag("event", "instagram_click", { location: where });
       });
     </script>

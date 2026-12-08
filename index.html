@@ -52,8 +52,10 @@
             "url": "https://highconceptpictures.co.kr/",
             "logo": "https://highconceptpictures.co.kr/hcp_logo_circle.png",
             "founder": { "@id": "https://highconceptpictures.co.kr/#person" },
-            "sameAs": ["https://www.instagram.com/highconceptworkshop/", "https://linktr.ee/HiconceptPictures"],
-            "email": "sujikyu@naver.com",
+            "sameAs": ["https://www.instagram.com/highconceptworkshop/", "https://www.youtube.com/@high-concept-p", "https://linktr.ee/HiconceptPictures"],
+            "email": "highconceptworkshop@gmail.com",
+            "taxID": "478-81-01517",
+            "foundingDate": "2021-07-01",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "선릉로141길 18-8 2층",
@@ -123,40 +125,8 @@
       rel="stylesheet"
     />
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                black: "#080808",
-                dark: "#121212",
-                gray: "#2a2a2a",
-                light: "#e5e5e5",
-                gold: "#c5a059",
-                muted: "#888888",
-              },
-            },
-            fontFamily: {
-              sans: ['"Noto Sans KR"', "sans-serif"],
-              serif: ['"Noto Serif KR"', "serif"],
-              cinzel: ['"Cinzel"', "serif"],
-              bebas: ['"Bebas Neue"', "sans-serif"],
-              montserrat: ['"Montserrat"', "sans-serif"],
-              pinyon: ['"Pinyon Script"', "cursive"],
-            },
-            keyframes: {
-              shimmer: {
-                "100%": { transform: "translateX(100%)" },
-              },
-            },
-          },
-        },
-      };
-    </script>
 
     <style>
       body {
@@ -164,7 +134,61 @@
         color: #e5e5e5;
         overflow-x: hidden;
         overscroll-behavior: none;
+        /* 한글이 단어 중간에서 줄바꿈되지 않게 */
+        word-break: keep-all;
+        overflow-wrap: break-word;
       }
+      /* 어두운 배경 위 작은 본문은 얇은 글꼴(300)이 잘 안 읽혀서 한 단계 굵게 */
+      .font-sans.font-light { font-weight: 400; }
+      /* 개강 안내 띠 (에디토리얼) */
+      .nc { max-width: 1180px; margin: 0 auto; padding: 72px 48px 76px; font-family: "Noto Sans KR", sans-serif; color: #e5e5e5; }
+      .nc-top { display: flex; align-items: center; gap: 18px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .32em; color: #c5a059; text-transform: uppercase; }
+      .nc-top i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(197,160,89,.5), rgba(255,255,255,.06)); }
+      .nc-top .r { color: rgba(229,229,229,.45); }
+      .nc-grid { display: grid; grid-template-columns: 220px 1fr 250px; margin-top: 40px; }
+      .nc-col { padding: 0 36px; border-left: 1px solid rgba(255,255,255,.08); }
+      .nc-col:first-child { padding-left: 0; border-left: 0; }
+      .nc-col:last-child { padding-right: 0; }
+      .nc-k { font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: .28em; color: rgba(229,229,229,.45); text-transform: uppercase; }
+      .nc-v { margin-top: 8px; font-family: "Cinzel", serif; font-size: 26px; color: #fff; letter-spacing: .04em; white-space: nowrap; }
+      .nc-date .nc-v { color: #e9d5a8; }
+      .nc-s { margin-top: 6px; font-size: 12.5px; color: rgba(229,229,229,.55); letter-spacing: .02em; white-space: nowrap; }
+      .nc h2 { font-family: "Noto Serif KR", serif; font-weight: 300; color: #fff; font-size: 30px; line-height: 1.45; letter-spacing: -.01em; }
+      .nc-courses { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 13px; color: rgba(229,229,229,.55); letter-spacing: .02em; }
+      .nc-courses li { white-space: nowrap; }
+      .nc-side { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+      .nc-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+      .nc-cta { align-self: stretch; display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; border: 1px solid rgba(197,160,89,.7); color: #e9d5a8; padding: 15px 22px; font-size: 14px; letter-spacing: .08em; transition: background .35s, color .35s; }
+      .nc-cta:hover { background: #c5a059; color: #0b0b0b; }
+      .nc-arrow { display: inline-block; width: 22px; height: 1px; background: currentColor; position: relative; transition: width .35s; }
+      .nc-arrow::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+      .nc-cta:hover .nc-arrow { width: 32px; }
+      .nc-link { font-size: 13px; color: rgba(229,229,229,.6); border-bottom: 1px solid rgba(229,229,229,.2); padding-bottom: 3px; letter-spacing: .04em; transition: color .3s; }
+      .nc-link:hover { color: #fff; }
+      @media (max-width: 1023px) {
+        .nc-grid { grid-template-columns: 1fr 1fr; gap: 32px 0; }
+        .nc-main { grid-column: 1 / -1; grid-row: 1; padding: 0; border: 0; }
+        .nc-date { padding-left: 0; border: 0; }
+      }
+      @media (max-width: 767px) {
+        .nc { padding: 56px 24px 60px; }
+        .nc h2 { font-size: 23px; }
+        .nc-grid { grid-template-columns: 1fr 1fr; margin-top: 30px; gap: 28px 0; }
+        .nc-col { padding: 0 0 0 20px; }
+        .nc-date, .nc-main { padding-left: 0; }
+        .nc-v { font-size: 21px; }
+        .nc-s { white-space: normal; }
+        .nc-side { display: contents; }
+        .nc-side > div:first-child { padding-left: 20px; border-left: 1px solid rgba(255,255,255,.08); }
+        .nc-actions { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; }
+        .nc-cta { flex: 1; }
+        .nc-courses { gap: 6px 16px; font-size: 12.5px; }
+      }
+      /* 줄바꿈: 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한두 글자만 남지 않게 */
+      body { text-wrap: pretty; }
+      h1, h2, h3, h4, summary, blockquote, span.break-keep { text-wrap: balance; }
+      /* 휴대폰에선 마우스오버가 없어 출연진 오버레이가 좁은 칸에 한 글자씩 깨져 보임 → 숨김 */
+      @media (max-width: 767px) { #produced-grid .group-hover\:opacity-100 { display: none; } }
 
       /* ================================================================= */
       /* 첫 화면: 하이컨셉픽쳐스 (작품 스틸 배경 + 로고) */
@@ -181,10 +205,117 @@
       .hero-content { position: relative; z-index: 2; width: 100%; padding: 0 20px; display: flex; flex-direction: column; align-items: center; margin-top: -2vh; }
       #logo-slot { width: min(74vw, 520px); aspect-ratio: 1116 / 680; }
       .hero-tagline { margin-top: clamp(22px, 4vh, 40px); font-family: "Cinzel", serif; font-weight: 400; font-size: clamp(20px, 2.7vw, 34px); letter-spacing: .14em; padding-left: .14em; color: rgba(255,255,255,.92); word-break: keep-all; }
-      .hero-sub { margin-top: 12px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 300; color: rgba(229,229,229,.6); word-break: keep-all; }
-      .hero-ctas { margin-top: clamp(26px, 4.5vh, 42px); display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .hero-sub { margin-top: clamp(14px, 2.2vh, 20px); font-family: "Noto Serif KR", serif; font-weight: 400; font-size: clamp(17px, 1.55vw, 22px); line-height: 1.6; color: rgba(255,255,255,.9); letter-spacing: -.005em; word-break: keep-all; }
+      .hero-sub .nw { white-space: nowrap; }
+      .hero-sub .gold { display: inline-block; font-family: "Noto Serif KR", serif; letter-spacing: .02em; transform: skewX(-5deg); background: linear-gradient(90deg, #c0954a, #dbb466 50%, #c0954a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero-sub .l2 { display: block; margin-top: 4px; font-family: "Noto Sans KR", sans-serif; font-size: .74em; color: rgba(229,229,229,.72); letter-spacing: .01em; }
+      .hero-ctas { margin-top: clamp(26px, 4.5vh, 42px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .hero-next { display: inline-flex; align-items: center; gap: 14px; padding: 10px 18px; font-size: 13px; border: 1px solid rgba(255,255,255,.16); border-radius: 2px; background: rgba(255,255,255,.04); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: border-color .3s, background .3s; }
+      .hero-next:hover { border-color: rgba(197,160,89,.6); background: rgba(197,160,89,.08); }
+      .hero-next b { font-family: "Cinzel", serif; font-weight: 400; font-size: 17px; color: #e9d5a8; letter-spacing: .06em; }
+      .hero-next .v { color: #fff; letter-spacing: .03em; white-space: nowrap; }
+      .hero-next .s { width: 1px; height: 12px; background: rgba(255,255,255,.22); }
+      .hero-next .v2 { color: rgba(229,229,229,.65); white-space: nowrap; }
+      @media (max-width: 767px) { .hero-next { gap: 10px; padding: 9px 13px; font-size: 12px; } .hero-next b { font-size: 15px; } }
+      /* 인스타·유튜브 바로가기: 웹은 오른쪽 세로 레일, 폰은 버튼 아래 조용한 한 줄 */
+      .hero-social { margin-top: clamp(26px, 4.2vh, 36px); display: flex; align-items: center; justify-content: center; gap: 20px; }
+      .hero-social a { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: rgba(255,255,255,.58); font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: .22em; padding-left: .22em; transition: color .3s; }
+      .hero-social a i { display: flex; align-items: center; justify-content: center; transition: border-color .3s, background .3s, color .3s; }
+      .hero-social a:hover { color: rgba(255,255,255,.95); }
+      .hero-social .ig:hover i { color: #e1306c; }
+      .hero-social .yt:hover i { color: #ff3b30; }
+      .hero-social .sep { width: 1px; height: 12px; background: rgba(255,255,255,.16); }
+      .hero-social .ln { display: none; }
+      @media (min-width: 768px) {
+        .hero-social { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); margin: 0; flex-direction: column; align-items: flex-end; gap: 14px; }
+        .hero-social a { gap: 12px; font-size: 11px; letter-spacing: .24em; color: rgba(255,255,255,.75); }
+        .hero-social a i { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(10,10,10,.4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .hero-social .ig i { color: #e1306c; }
+        .hero-social .yt i { color: #ff3b30; }
+        .hero-social a:hover i { border-color: rgba(197,160,89,.65); background: rgba(197,160,89,.1); }
+        .hero-social .sep { display: none; }
+        .hero-social .ln { display: block; width: 1px; height: 46px; margin-right: 24px; background: linear-gradient(transparent, rgba(197,160,89,.7)); }
+      }
+      @media (max-width: 1100px) and (min-width: 768px) { .hero-social { right: 20px; } .hero-social a span { display: none; } }
       .hero-scroll { position: absolute; z-index: 2; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .35em; padding-left: .35em; color: rgba(229,229,229,.5); }
       .hero-scroll span { display: block; margin: 8px auto 0; width: 1px; height: 34px; background: linear-gradient(#c5a059, transparent); }
+      /* 폰 첫 화면: 로고·문구는 위, 개강·버튼은 아래(엄지 닿는 곳)로 나눠 공간을 씀 */
+      .nav-social { display: none; }
+      @media (max-width: 767px) {
+        .nav-social { display: inline-flex; align-items: center; gap: 18px; margin-left: auto; margin-right: 20px; }
+        .nav-social a { display: flex; }
+        #hero { place-items: stretch; }
+        .hero-content { height: 100%; margin-top: 0; padding: calc(clamp(72px, 23svh, 230px) + env(safe-area-inset-top)) 24px calc(clamp(28px, 5svh, 48px) + env(safe-area-inset-bottom)); }
+        #logo-slot { width: min(60vw, 36svh); }
+        .hero-tagline { margin-top: clamp(24px, 5.5svh, 56px); font-size: 17px; }
+        .hero-sub { margin-top: clamp(24px, 6.8svh, 66px); }
+        .hero-ctas { margin-top: auto; padding-top: 24px; width: 100%; max-width: 360px; gap: 12px; }
+        .hero-next { width: 100%; justify-content: center; }
+        .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .hero-btns a { justify-content: center; padding-top: 15px !important; padding-bottom: 15px !important; }
+        .hero-ctas .hero-social { display: none; }
+        .hero-scroll { display: none; }
+      }
+      /* 첫 화면: 어떤 화면 높이에서도 신청·작품 보기 버튼까지 스크롤 없이 한 화면에 */
+      @media (max-width: 767px) { #hero { min-height: 0; } }
+      @media (max-width: 767px) and (max-height: 620px) {
+        .hero-content { padding-top: calc(64px + env(safe-area-inset-top)); padding-bottom: 16px; }
+        .hero-tagline { margin-top: 2.5svh; font-size: 15px; }
+        .hero-sub { margin-top: 2.5svh; font-size: 16px; }
+        .hero-ctas { padding-top: 12px; gap: 8px; }
+      }
+      @media (max-width: 767px) and (max-height: 500px) { .hero-tagline { display: none; } }
+
+      /* 감독 영상: 웹은 첫 화면 로고 자리, 폰은 첫 스크롤 섹션 */
+      .rv { position: relative; }
+      .rv-box { position: absolute; inset: 0; overflow: hidden; background: #050505; clip-path: inset(50% 0 50% 0); }
+      .rv.is-open .rv-box { clip-path: none; }
+      .rv-box video { position: relative; z-index: 2; display: block; height: 100%; width: 100%; object-fit: cover; }
+      .rv-ln { position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -0.5px; z-index: 6; transform: scaleX(0); pointer-events: none; background: linear-gradient(90deg, transparent, #e3c88f 20%, #fff3d6 50%, #e3c88f 80%, transparent); box-shadow: 0 0 14px rgba(227, 200, 143, .9); }
+      .rv .br { position: absolute; width: 20px; height: 20px; border: 1.5px solid rgba(227, 200, 143, .95); z-index: 5; opacity: 0; pointer-events: none; }
+      .rv.is-open .br { opacity: 1; }
+      .rv .tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; } .rv .tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+      .rv .bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; } .rv .bR { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+      .rv-pp { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer; }
+      .rv-pp i { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .45); border: 1px solid rgba(197, 160, 89, .9); color: #e3c88f; opacity: 0; transform: scale(.92); transition: opacity .25s, transform .25s; backdrop-filter: blur(2px); }
+      .rv-pp .ic-play { display: none; margin-left: 3px; } .rv.is-paused .rv-pp .ic-play { display: block; } .rv.is-paused .rv-pp .ic-pause { display: none; }
+      .rv.is-paused .rv-pp i, .rv-pp.flash i { opacity: 1; transform: scale(1); }
+      @media (hover: hover) { .rv-box:hover .rv-pp i { opacity: 1; transform: scale(1); } }
+      .rv-snd { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); border: 1px solid rgba(255, 255, 255, .25); color: #fff; cursor: pointer; opacity: 0; transition: opacity .4s, background .2s, border-color .2s, color .2s; backdrop-filter: blur(4px); }
+      .rv.is-open .rv-snd { opacity: 1; }
+      .rv-snd:hover { background: rgba(0, 0, 0, .75); border-color: rgba(227, 200, 143, .7); color: #f3e2bb; }
+      .rv-snd .ic-off { display: none; } .rv-snd.is-muted .ic-on { display: none; } .rv-snd.is-muted .ic-off { display: block; }
+      .rv-cap { position: absolute; left: 0; right: 0; top: calc(100% + 14px); display: flex; align-items: center; justify-content: center; gap: 12px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .32em; color: #c5a059; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; }
+      .rv-cap span { font-family: "Noto Sans KR", sans-serif; letter-spacing: .14em; color: rgba(229, 229, 229, .6); text-transform: none; }
+      .rv-cap::before, .rv-cap::after { content: ""; width: 40px; height: 1px; background: rgba(197, 160, 89, .5); }
+      .rv.is-open .rv-cap { opacity: 1; }
+      /* 웹: 양옆은 같은 영상을 흐리게 깔아 가로를 채움 */
+      #reel-web { display: none; }
+      @media (min-width: 768px) {
+        #reel-web { display: block; flex: none; width: 0; height: 0; }
+        #hero.rw-on #logo-slot { height: 0; aspect-ratio: auto; overflow: hidden; }
+        #hero.rw-on #reel-web { width: max(340px, min(62vw, 820px, calc((100svh - var(--rw-rest, 470px)) * 16 / 9))); height: auto; aspect-ratio: 16 / 9; margin-bottom: 26px; }
+        #reel-web .rv-box { border: 1px solid rgba(197, 160, 89, .35); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+        #reel-web .rv-bg { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(26px) brightness(.38) saturate(.85); }
+        #reel-web video { width: auto; aspect-ratio: 9 / 16; margin: 0 auto; box-shadow: 0 0 50px rgba(0, 0, 0, .8); }
+      }
+      /* 높이가 낮은 가로 화면(폰 가로 등): 첫 화면 내용을 메뉴 바 아래부터 시작 */
+      @media (min-width: 768px) and (max-height: 600px) { #hero { place-items: start center; } .hero-content { margin-top: 0; padding-top: 100px; } }
+      /* 폰: 첫 화면 바로 다음 섹션 */
+      #talk { display: none; }
+      @media (max-width: 767px) {
+        #talk { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100svh; padding: calc(76px + env(safe-area-inset-top)) 24px calc(36px + env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 50% 42%, #1c1915, #0a0a0a 72%); text-align: center; }
+        #talk .tk-k { display: flex; align-items: center; gap: 12px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .34em; color: #c5a059; text-transform: uppercase; }
+        #talk .tk-k::before, #talk .tk-k::after { content: ""; width: 28px; height: 1px; background: rgba(197, 160, 89, .55); }
+        #talk .rv { margin-top: 18px; width: min(80vw, calc((100svh - 230px) * 9 / 16), 330px); aspect-ratio: 9 / 16; }
+        #talk .rv-box { border: 1px solid rgba(197, 160, 89, .35); }
+        #talk .rv::before { content: ""; position: absolute; inset: 0; border: 1px solid rgba(197, 160, 89, .22); background: #070707; }
+        #talk .rv .br { opacity: .35; }
+        #talk .tk-who { margin-top: 16px; font-family: "Noto Sans KR", sans-serif; font-size: 13px; color: rgba(229, 229, 229, .6); }
+        #talk .tk-who b { font-family: "Noto Serif KR", serif; font-weight: 400; color: #fff; font-size: 15px; margin-right: 8px; }
+        #talk .rv-pp i { width: 56px; height: 56px; }
+      }
 
       /* 로고: 조각 레이어를 겹쳐 조립 (모든 레이어가 같은 캔버스 크기라 겹치면 원본과 동일) */
       #logo-fly { position: fixed; z-index: 10000; pointer-events: none; }
@@ -291,6 +422,35 @@
         outline: none;
         border-color: #c5a059;
       }
+
+      /* 휴대폰에서 작품·수상 목록을 짧게: 설명은 숨기고 카드를 촘촘하게 */
+      @media (max-width: 767px) {
+        #directed-grid .p-5, #directed-grid .p-6, #produced-grid .p-5 { padding: 10px 10px 12px; }
+        #directed-grid p, #produced-grid .p-5 > p { display: none; }
+        #produced-grid h4, #directed-grid h4, #directed-grid h3 { font-size: 14px; margin-bottom: 6px; }
+        #produced-grid h4 span { display: none; }
+        #produced-grid .p-5 > span:last-of-type, #directed-grid .p-5 > span:last-of-type { font-size: 9px; letter-spacing: 0.06em; padding: 1px 5px; margin-bottom: 0; }
+        #awards-grid > * { padding: 18px 10px; }
+      }
+
+      /* 자주 묻는 질문 (펼침) */
+      .faq details { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+      .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; font-family: "Noto Sans KR", sans-serif; font-size: 16px; color: #ececec; transition: color 0.2s; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 22px; font-weight: 300; color: #c5a059; transition: transform 0.25s; flex-shrink: 0; }
+      .faq details[open] summary::after { transform: rotate(45deg); }
+      .faq summary:hover, .faq details[open] summary { color: #c5a059; }
+      .faq summary:focus-visible { outline: 2px solid #c5a059; outline-offset: 2px; }
+      .faq details p { padding: 0 2px 22px; font-family: "Noto Sans KR", sans-serif; font-size: 15px; line-height: 1.85; color: #c4c4c4; max-width: 46rem; }
+
+      /* 휴대폰 하단 고정 신청 바: 첫 화면·워크샵·문의·푸터가 보일 때는 숨김 */
+      #sticky-apply { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; background: rgba(14, 14, 14, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(197, 160, 89, 0.45); border-radius: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); transform: translateY(160%); transition: transform 0.35s ease; font-family: "Noto Sans KR", sans-serif; }
+      #sticky-apply.show { transform: none; }
+      #sticky-apply .sa-t { display: flex; flex-direction: column; line-height: 1.35; }
+      #sticky-apply .sa-t b { font-size: 14px; font-weight: 500; color: #fff; }
+      #sticky-apply .sa-t span { font-size: 12px; color: #c5a059; }
+      #sticky-apply a { flex-shrink: 0; background: #c5a059; color: #080808; font-size: 14px; font-weight: 500; padding: 11px 18px; border-radius: 2px; }
+      @media (min-width: 768px) { #sticky-apply { display: none; } }
 
       /* 문의 유형 드롭다운 (문장 속) */
       .dd { position: relative; display: inline-block; vertical-align: baseline; }
@@ -502,6 +662,7 @@
       /* ================================================================= */
 
     </style>
+    <link rel="stylesheet" href="tailwind.css" />
   </head>
   <body class="antialiased selection:bg-brand-gold selection:text-brand-black">
     <div
@@ -633,7 +794,7 @@
             >문의</a
           >
           <a
-            href="https://linktr.ee/HiconceptPictures"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form"
             target="_blank"
             rel="noopener noreferrer"
             class="border border-brand-gold/70 text-brand-gold px-4 py-2 rounded-sm hover:bg-brand-gold/10 transition-colors"
@@ -641,6 +802,10 @@
           >
         </div>
 
+        <span class="nav-social md:hidden">
+          <a href="https://www.instagram.com/highconceptworkshop/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @highconceptworkshop" style="color:#e1306c"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.youtube.com/@high-concept-p" target="_blank" rel="noopener noreferrer" aria-label="유튜브 하이컨셉픽쳐스" style="color:#ff3b30"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#0b0b0b"/></svg></a>
+        </span>
         <button
           id="mobile-menu-btn"
           class="md:hidden text-brand-light focus:outline-none"
@@ -672,7 +837,7 @@
         <a href="#media" class="text-brand-light/80 hover:text-brand-gold">미디어</a>
         <a href="#academy" class="text-brand-light/80 hover:text-brand-gold">워크샵</a>
         <a href="#contact" class="text-brand-light/80 hover:text-brand-gold">문의</a>
-        <a href="https://linktr.ee/HiconceptPictures" target="_blank" rel="noopener noreferrer" class="text-brand-gold">워크샵 신청 →</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer" class="text-brand-gold">워크샵 신청 →</a>
       </div>
     </nav>
     <header id="hero" class="z-10">
@@ -686,17 +851,44 @@
       </div>
       <div class="hero-content">
         <h1 id="logo-slot"><span class="sr-only">하이컨셉픽쳐스 High Concept Pictures</span></h1>
-        <p class="hero-tagline">High Concept, Deep Cinema.</p>
-        <p class="hero-sub">현업 영화 제작사가 직접 가르치는 영화 워크샵</p>
+        <div id="reel-web" class="rv" aria-label="이지승 감독 영상">
+          <span class="rv-ln" aria-hidden="true"></span>
+          <div class="rv-box"><canvas class="rv-bg" width="64" height="36" aria-hidden="true"></canvas><video playsinline loop preload="none" poster="media/hcp-reel-06.jpg" data-src="media/hcp-reel-06.mp4" aria-label="이지승 감독: 수강생에게 가장 자주 하는 말은?"></video><button class="rv-pp" type="button" aria-label="일시정지"><i aria-hidden="true"><svg class="ic-pause" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><rect x="2" y="1" width="4.5" height="18" rx="1"/><rect x="11.5" y="1" width="4.5" height="18" rx="1"/></svg><svg class="ic-play" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><path d="M2 1.5v17l15-8.5z"/></svg></i></button></div>
+          <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bR"></span>
+          <button class="rv-snd" type="button" aria-label="소리 끄기" aria-pressed="false"><svg class="ic-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="ic-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+          <span class="rv-cap" aria-hidden="true">Director's Talk <span>이지승 감독</span></span>
+        </div>
+        <p class="hero-tagline">High Concept, <span class="whitespace-nowrap">Deep Cinema.</span></p>
+        <p class="hero-sub"><span class="nw">영화를 좋아하던 당신이,</span> <span class="nw">내 영화를 만드는 영화인이 되는 곳</span><span class="l2"><span class="nw">한 편으로 끝나지 않는,</span> <span class="nw gold">깊이 있는 영화를 향해.</span></span></p>
         <div class="hero-ctas">
-          <a href="https://linktr.ee/HiconceptPictures" target="_blank" rel="noopener noreferrer"
+          <a href="#next-class" class="hero-next"><b>2027.01</b><span class="v">첫째 주 개강</span><span class="s" aria-hidden="true"></span><span class="v2">등록 12.21 ~ 12.31</span></a>
+          <div class="hero-btns">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center bg-brand-gold text-brand-black font-sans text-sm font-medium tracking-[0.06em] px-7 py-3.5 rounded-[2px] hover:bg-[#d6b574] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-black transition-colors">워크샵 신청</a>
           <a href="#filmography"
             class="inline-flex items-center border border-white/30 text-white font-sans text-sm tracking-[0.06em] px-7 py-3.5 rounded-[2px] hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors">작품 보기</a>
+          </div>
+          <div class="hero-social">
+            <a class="ig" href="https://www.instagram.com/highconceptworkshop/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></i></a>
+            <span class="sep" aria-hidden="true"></span>
+            <a class="yt" href="https://www.youtube.com/@high-concept-p" target="_blank" rel="noopener noreferrer"><span>YouTube</span><i><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#0b0b0b"/></svg></i></a>
+            <span class="ln" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
       <a href="#about" class="hero-scroll" aria-label="아래로">SCROLL<span></span></a>
     </header>
+
+    <section id="talk" aria-label="이지승 감독 영상">
+      <span class="tk-k">Director's Talk</span>
+      <div class="rv">
+        <span class="rv-ln" aria-hidden="true"></span>
+        <div class="rv-box"><video playsinline loop preload="none" poster="media/hcp-reel-06.jpg" data-src="media/hcp-reel-06.mp4" aria-label="이지승 감독: 수강생에게 가장 자주 하는 말은?"></video><button class="rv-pp" type="button" aria-label="일시정지"><i aria-hidden="true"><svg class="ic-pause" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><rect x="2" y="1" width="4.5" height="18" rx="1"/><rect x="11.5" y="1" width="4.5" height="18" rx="1"/></svg><svg class="ic-play" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><path d="M2 1.5v17l15-8.5z"/></svg></i></button></div>
+        <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bR"></span>
+        <button class="rv-snd" type="button" aria-label="소리 끄기" aria-pressed="false"><svg class="ic-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="ic-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      </div>
+      <p class="tk-who"><b>이지승</b>하이컨셉픽쳐스 대표 · 영화감독</p>
+    </section>
 
     <section
       id="about"
@@ -709,7 +901,7 @@
           </h3>
           <h2 class="font-serif text-3xl md:text-4xl font-light">대표 이지승</h2>
           <p class="mt-8 max-w-2xl mx-auto font-sans text-[14.5px] md:text-[15px] font-light leading-[1.9] text-[#a8a8a8] break-keep">
-            하이컨셉픽쳐스(High Concept Pictures)의 이름은 영화 용어 ‘하이 컨셉(하이콘셉트, High Concept)’에서 왔습니다.
+            하이컨셉픽쳐스(High Concept Pictures)의 이름은 영화 용어 ‘하이 컨셉(하이콘셉트, <span class="whitespace-nowrap">High Concept)’에서</span> 왔습니다.
             한 줄만 들어도 보고 싶어지는 강한 이야기. 그런 영화를 기획하고 만들고, 그 방법을 현장에서 가르칩니다.
           </p>
         </div>
@@ -767,11 +959,11 @@
                   >로 첫 메가폰을 잡으며 성공적인 감독 데뷔를 치렀다. 이후
                   파운드 푸티지 형식을 도입한 팩션 영화
                   <span
-                    class="text-[#cfcfcf] font-medium border-b border-[#cfcfcf]/30 pb-0.5"
+                    class="text-[#cfcfcf] font-medium border-b border-[#cfcfcf]/30 pb-0.5 whitespace-nowrap"
                     >《섬. 사라진 사람들》(2016)</span
                   >과 범죄물
                   <span
-                    class="text-[#cfcfcf] font-medium border-b border-[#cfcfcf]/30 pb-0.5"
+                    class="text-[#cfcfcf] font-medium border-b border-[#cfcfcf]/30 pb-0.5 whitespace-nowrap"
                     >《여타짜》(2021)</span
                   >를 연출하며, 사회적 메시지와 흥행성을 아우르는 독창적인
                   스토리텔링 기술을 지닌 창작자로 입지를 굳혔다.
@@ -835,13 +1027,41 @@
                       >
                       <span
                         class="block hover:text-brand-gold transition-colors cursor-default"
-                        >한국영화아카데미 (KAFA)프로듀싱전공 제작총괄
-                        책임교수</span
+                        ><span class="whitespace-nowrap">한국영화아카데미(KAFA)</span> <span class="whitespace-nowrap">프로듀싱전공 제작총괄 책임교수</span></span
                       >
                     </dd>
                   </div>
                 </dl>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 워크샵 바로가기 띠: 작품·수상을 다 내리기 전에 워크샵을 먼저 보여 줌 -->
+    <section id="next-class" class="w-full bg-[#0d0d0d] relative z-10 border-b border-white/5" aria-label="워크샵 모집 안내">
+      <div class="nc fade-up">
+        <div class="nc-top"><span>Next Class</span><i></i><span class="r">Winter 2027</span></div>
+        <div class="nc-grid">
+          <div class="nc-col nc-date">
+            <p class="nc-k">Opening</p>
+            <p class="nc-v">2027.01</p>
+            <p class="nc-s"><span class="whitespace-nowrap">2027년 1월</span> <span class="whitespace-nowrap">첫째 주 개강</span></p>
+          </div>
+          <div class="nc-col nc-main">
+            <h2>현업 영화 제작사와 함께,<br /> <span class="whitespace-nowrap">내 영화를 직접 만드는</span> 워크샵</h2>
+            <ul class="nc-courses"><li>감독 입문반</li><li>감독 고급반</li><li>장편 준비반</li><li>프로듀서반</li><li>뮤직비디오 클래스</li><li>작품반</li><li>배우반</li></ul>
+          </div>
+          <div class="nc-col nc-side">
+            <div>
+              <p class="nc-k">Registration</p>
+              <p class="nc-v">12.21 ~ 12.31</p>
+              <p class="nc-s"><span class="whitespace-nowrap">2026년 12월</span> <span class="whitespace-nowrap">21일 ~ 31일</span></p>
+            </div>
+            <div class="nc-actions">
+              <a class="nc-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer">수강 신청 <span class="nc-arrow" aria-hidden="true"></span></a>
+              <a class="nc-link" href="#academy">과정 보기</a>
             </div>
           </div>
         </div>
@@ -862,8 +1082,8 @@
           <div class="flex items-center gap-4 mb-12 fade-up">
             <h4 class="font-serif text-xl tracking-widest text-brand-light">
               하이라이트
-              <span class="font-cinzel text-brand-gold ml-1 text-lg"
-                >/ Featured</span
+              <span class="block md:inline font-cinzel text-brand-gold md:ml-1 text-sm md:text-lg whitespace-nowrap"
+                ><span class="hidden md:inline">/ </span>Featured</span
               >
             </h4>
             <div class="h-px bg-white/10 flex-grow"></div>
@@ -954,13 +1174,13 @@
           <div class="flex items-center gap-4 mb-12 fade-up">
             <h4 class="font-serif text-xl tracking-widest text-brand-light">
               감독
-              <span class="font-cinzel text-brand-gold ml-1 text-lg"
-                >/ Directed</span
+              <span class="block md:inline font-cinzel text-brand-gold md:ml-1 text-sm md:text-lg whitespace-nowrap"
+                ><span class="hidden md:inline">/ </span>Directed</span
               >
             </h4>
             <div class="h-px bg-white/10 flex-grow"></div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div id="directed-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-10">
             <a
               href="https://cine21.com/movie/info/?movie_id=58673"
               target="_blank"
@@ -1047,7 +1267,7 @@
                 <h4
                   class="font-serif text-2xl mt-2 mb-4 group-hover:text-brand-gold transition-colors duration-300 break-keep leading-snug"
                 >
-                  섬. 사라진 사람들
+                  섬. <span class="whitespace-nowrap">사라진 사람들</span>
                 </h4>
                 <span
                   class="inline-block border border-white/10 bg-white/5 text-brand-light/80 px-2.5 py-1 text-[11px] tracking-widest uppercase mb-4 rounded-sm"
@@ -1118,13 +1338,13 @@
           <div class="flex items-center gap-4 mb-12">
             <h4 class="font-serif text-xl tracking-widest text-brand-light">
               프로듀서
-              <span class="font-cinzel text-brand-gold ml-1 text-lg"
-                >/ Produced</span
+              <span class="block md:inline font-cinzel text-brand-gold md:ml-1 text-sm md:text-lg whitespace-nowrap"
+                ><span class="hidden md:inline">/ </span>Produced</span
               >
             </h4>
             <div class="h-px bg-white/10 flex-grow"></div>
           </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div id="produced-grid" class="grid grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
             <a
               href="https://cine21.com/movie/info/?movie_id=41335"
               target="_blank"
@@ -1211,7 +1431,7 @@
                 <h4
                   class="font-serif text-lg mt-1 mb-3 break-keep leading-snug group-hover:text-brand-gold transition-colors duration-300"
                 >
-                  성실한 나라의 앨리스
+                  성실한 <span class="whitespace-nowrap">나라의 앨리스</span>
                 </h4>
                 <span
                   class="inline-block border border-white/10 bg-white/5 text-brand-light/80 px-2 py-0.5 text-[10px] tracking-widest uppercase mb-3 rounded-sm"
@@ -1559,7 +1779,7 @@
           </div>
 
           <div class="w-full md:w-2/3 md:border-l border-white/10 md:pl-10">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div id="awards-grid" class="grid grid-cols-2 gap-3 sm:gap-5">
               <div
                 class="border border-white/5 bg-[#111] p-8 text-center flex flex-col items-center justify-center hover:border-brand-gold/50 hover:bg-[#141414] transition-all duration-500 group"
               >
@@ -1941,7 +2161,7 @@
               <h4
                 class="font-serif text-lg mb-4 group-hover:text-brand-gold transition-colors leading-snug flex-grow"
               >
-                '어벤져스' 韓 프로듀서부터 '섬' 감독까지… 뼛속까지 영화인 이지승
+                '어벤져스' 韓 프로듀서부터 <span class="whitespace-nowrap">'섬' 감독까지…</span> 뼛속까지 영화인 이지승
               </h4>
               <p
                 class="font-sans text-sm text-brand-muted font-light leading-relaxed mb-6 line-clamp-3"
@@ -1979,7 +2199,7 @@
               <h4
                 class="font-serif text-lg mb-4 group-hover:text-brand-gold transition-colors leading-snug flex-grow"
               >
-                영화 '공정사회' 이지승 감독, 제작자의 눈으로 연출의 본질을
+                영화 '공정사회' <span class="whitespace-nowrap">이지승 감독,</span> 제작자의 눈으로 연출의 본질을
                 파고들다
               </h4>
               <p
@@ -2043,27 +2263,44 @@
       class="w-full bg-[#141414] border-t border-white/5 relative z-10"
     >
       <div class="pt-32 pb-36 px-6 md:px-12 max-w-6xl mx-auto">
-        <div class="text-center mb-20 fade-up">
+        <div class="text-center mb-14 fade-up">
           <h3 class="font-cinzel text-sm text-brand-gold tracking-[0.3em] mb-2">
             WORKSHOP
           </h3>
           <h2 class="font-serif text-3xl md:text-4xl font-light">
             하이컨셉픽쳐스 영화 워크샵
           </h2>
-          <p class="mt-8 font-serif text-xl md:text-2xl font-light text-white/90 break-keep">
+          <p class="mt-8 font-serif text-xl md:text-2xl font-light text-white/90">
             영화, 이론 말고 진짜로 만들어봅시다.
           </p>
-          <p class="mt-5 max-w-2xl mx-auto font-sans text-[14px] md:text-[15px] font-light leading-[1.9] text-[#a3a3a3] break-keep">
+          <p class="mt-5 max-w-2xl mx-auto font-sans text-[15px] md:text-[16px] leading-[1.9] text-[#bdbdbd]">
             학교에서 배운 것과 실제 현장은 너무 다릅니다. 30년 넘게 기획·제작·연출·교육 현장을 지켜온
             이지승 감독과 함께, 영화가 머릿속 상상에서 완성된 작품이 되는 순간을 직접 경험하세요.
           </p>
         </div>
 
-        <!-- 단편영화 제작 과정 -->
+        <!-- 다음 개강 -->
+        <div class="fade-up mb-24 border border-brand-gold/40 bg-brand-gold/[0.06] rounded-[2px] px-6 py-6 md:px-10 md:py-7 flex flex-col md:flex-row md:items-center gap-5 md:gap-10">
+          <div class="flex items-center gap-3">
+            <span class="relative flex h-2.5 w-2.5" aria-hidden="true"><span class="absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-60 animate-ping"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-gold"></span></span>
+            <span class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold">Now Enrolling</span>
+          </div>
+          <dl class="flex-1 grid sm:grid-cols-2 gap-x-10 gap-y-2 font-sans">
+            <div><dt class="text-[13px] text-brand-muted">개강</dt><dd class="text-[17px] text-white">2027년 1월 첫째 주</dd></div>
+            <div><dt class="text-[13px] text-brand-muted">등록 기간</dt><dd class="text-[17px] text-white">2026년 12월 21일 ~ 31일</dd></div>
+          </dl>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-brand-gold text-brand-black font-sans text-[14px] font-medium tracking-[0.08em] px-7 py-3.5 rounded-[2px] hover:bg-[#d6b574] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] transition-colors shrink-0">
+            수강 신청하기
+            <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg>
+          </a>
+        </div>
+
+        <!-- 감독 과정 -->
         <div class="flex items-center gap-4 mb-4 fade-up">
           <h3 class="font-serif text-xl tracking-widest text-brand-light">
-            단편영화 제작
-            <span class="font-cinzel text-brand-gold ml-1 text-lg">/ Short Film</span>
+            감독 · 프로듀서 과정
+            <span class="block md:inline font-cinzel text-brand-gold md:ml-1 text-sm md:text-lg whitespace-nowrap"><span class="hidden md:inline">/ </span>Directing</span>
           </h3>
           <div class="h-px bg-white/10 flex-grow"></div>
         </div>
@@ -2071,50 +2308,48 @@
         <div class="fade-up">
           <article class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-9 border-b border-white/[0.07]">
             <div class="md:col-span-3">
-              <h4 class="font-serif text-[19px] md:text-[21px] text-white/95">입문반 · 취미반</h4>
-              <p class="mt-1.5 font-sans text-[12.5px] text-brand-gold/80 tracking-[0.04em]">4개월 · 주 4시간</p>
+              <h4 class="font-serif text-[20px] md:text-[22px] text-white/95">감독 입문반</h4>
+              <p class="mt-1.5 font-sans text-[13.5px] text-brand-gold tracking-[0.04em]">4개월 · 주 4시간</p>
             </div>
             <div class="md:col-span-9">
-              <p class="font-sans text-[14.5px] font-light leading-[1.85] text-[#c4c4c4] break-keep">
-                영화를 처음 시작하는 분들을 위한 제작 A to Z. 한 편의 단편영화를 처음부터 끝까지 직접 만듭니다.
+              <p class="font-sans text-[15.5px] leading-[1.85] text-[#cfcfcf]">
+                영화를 처음 시작하는 분들을 위한 제작 A to Z. 10분 이내의 단편영화 한 편을 처음부터 끝까지 직접 만듭니다.
               </p>
-              <ol class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[13px] text-brand-light/70" aria-label="커리큘럼">
-                <li>기획 · 시나리오</li><li aria-hidden="true" class="text-brand-gold/50">→</li>
-                <li>촬영</li><li aria-hidden="true" class="text-brand-gold/50">→</li>
-                <li>편집 · 믹싱</li>
+              <ol class="mt-5 grid sm:grid-cols-3 gap-3 font-sans" aria-label="커리큘럼">
+                <li class="border border-white/[0.08] px-4 py-3"><span class="block text-[12px] text-brand-gold/90">프리 프로덕션 · 1.5개월</span><span class="text-[14.5px] text-brand-light/90">기획 · 시나리오</span></li>
+                <li class="border border-white/[0.08] px-4 py-3"><span class="block text-[12px] text-brand-gold/90">프로덕션 · 1개월</span><span class="text-[14.5px] text-brand-light/90">특강 · 촬영</span></li>
+                <li class="border border-white/[0.08] px-4 py-3"><span class="block text-[12px] text-brand-gold/90">포스트 프로덕션 · 1.5개월</span><span class="text-[14.5px] text-brand-light/90">편집 · 믹싱</span></li>
               </ol>
             </div>
           </article>
 
           <article class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-9 border-b border-white/[0.07]">
             <div class="md:col-span-3">
-              <h4 class="font-serif text-[19px] md:text-[21px] text-white/95">고급반</h4>
-              <p class="mt-1.5 font-sans text-[12.5px] text-brand-gold/80 tracking-[0.04em]">4개월 · 주 4시간</p>
+              <h4 class="font-serif text-[20px] md:text-[22px] text-white/95">감독 고급반</h4>
+              <p class="mt-1.5 font-sans text-[13.5px] text-brand-gold tracking-[0.04em]">4개월 · 주 4시간</p>
             </div>
             <div class="md:col-span-9">
-              <p class="font-sans text-[14.5px] font-light leading-[1.85] text-[#c4c4c4] break-keep">
-                단편영화를 한 편 이상 출품한 감독을 위한 본격 제작과 멘토링. 영화제 출품을 목표로 한 단편영화를 만들며 심화 멘토링을 받습니다.
+              <p class="font-sans text-[15.5px] leading-[1.85] text-[#cfcfcf]">
+                영화제 출품을 목표로 단편영화를 만드는 심화 멘토링 과정입니다. 단편영화를 한 편 이상 만들어 본 분만 수강할 수 있습니다.
               </p>
-              <p class="mt-4 font-sans text-[13px] text-brand-light/70 break-keep">
-                <span class="text-brand-gold/80">수료작 전편</span> 배급사 씨엠닉스를 통한 배급 및 영화제 출품
+              <p class="mt-4 font-sans text-[14px] text-brand-light/80">
+                <span class="text-brand-gold">수료작 전편</span> 배급 · 영화제 출품 지원
               </p>
             </div>
           </article>
 
           <article class="grid md:grid-cols-12 gap-x-10 gap-y-3 py-9 border-b border-white/[0.07]">
             <div class="md:col-span-3">
-              <h4 class="font-serif text-[19px] md:text-[21px] text-white/95">프로듀서 과정</h4>
-              <p class="mt-1.5 font-sans text-[12.5px] text-brand-gold/80 tracking-[0.04em]">2개월 · 주 3시간</p>
+              <h4 class="font-serif text-[20px] md:text-[22px] text-white/95">프로듀서반</h4>
+              <p class="mt-1.5 font-sans text-[13.5px] text-brand-gold tracking-[0.04em]">3개월 · 주 3시간</p>
             </div>
             <div class="md:col-span-9">
-              <p class="font-sans text-[14.5px] font-light leading-[1.85] text-[#c4c4c4] break-keep">
-                현직 영화감독의 단편영화가 실제로 제작되는 현장에서 프로듀서로 함께하며 실무를 익힙니다.
+              <p class="font-sans text-[15.5px] leading-[1.85] text-[#cfcfcf]">
+                기획부터 프리 프로덕션, 프로덕션, 포스트 프로덕션까지 영화 전반을 다루는 프로듀서 교육. 한국 영화계의 현업 프로듀서에게 이론과 실무를 직접 배웁니다.
               </p>
-              <ol class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-[13px] text-brand-light/70" aria-label="커리큘럼">
-                <li>프리 프로덕션</li><li aria-hidden="true" class="text-brand-gold/50">→</li>
-                <li>프로덕션</li><li aria-hidden="true" class="text-brand-gold/50">→</li>
-                <li>포스트 프로덕션</li>
-              </ol>
+              <p class="mt-4 font-sans text-[14px] text-brand-light/80">
+                하이컨셉픽쳐스에서 제작하는 영화에 <span class="text-brand-gold">프로듀서로 참여할 기회</span>
+              </p>
             </div>
           </article>
         </div>
@@ -2122,8 +2357,8 @@
         <!-- 장편영화 준비 과정 (신설) -->
         <div class="flex items-center gap-4 mt-24 mb-8 fade-up">
           <h3 class="font-serif text-xl tracking-widest text-brand-light">
-            장편영화 준비
-            <span class="font-cinzel text-brand-gold ml-1 text-lg">/ Feature</span>
+            장편 준비반
+            <span class="block md:inline font-cinzel text-brand-gold md:ml-1 text-sm md:text-lg whitespace-nowrap"><span class="hidden md:inline">/ </span>Feature</span>
           </h3>
           <span class="font-sans text-[11px] tracking-[0.12em] text-brand-black bg-brand-gold/90 px-2 py-0.5 rounded-[2px]">신설</span>
           <div class="h-px bg-white/10 flex-grow"></div>
@@ -2132,67 +2367,146 @@
         <article class="fade-up relative border border-brand-gold/30 bg-[#0f0f0f] rounded-sm px-6 py-10 md:px-14 md:py-14">
           <div class="grid lg:grid-cols-12 gap-12">
             <div class="lg:col-span-5">
-              <p class="font-serif text-[19px] md:text-[22px] leading-[1.7] text-[#e9d5a8] break-keep">
-                “단편을 몇 번 찍어도, 왜 장편은 시작조차 어려울까요?”
+              <p class="font-serif text-[19px] md:text-[22px] leading-[1.7] text-[#e9d5a8]">
+                “단편을 몇 번 찍어도,<br class="md:hidden" /> 왜 장편은 시작조차 어려울까요?”
               </p>
-              <p class="mt-6 font-sans text-[14.5px] font-light leading-[1.9] text-[#c4c4c4] break-keep">
-                이 과정의 목표는 단 하나, <span class="text-white/90">촬영 가능한 연출 패키지의 완성</span>입니다.
+              <p class="mt-6 font-sans text-[15.5px] leading-[1.9] text-[#cfcfcf]">
+                이 과정의 목표는 단 하나, <span class="text-white">촬영 가능한 연출 패키지의 완성</span>입니다.
                 시나리오 완성부터 제작·투자 제안용 패키지까지, 현업 감독의 1:1 밀착 피드백으로 장편 데뷔를 준비합니다.
               </p>
-              <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 font-sans text-[13.5px]">
+              <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 font-sans text-[14.5px]">
                 <dt class="text-brand-muted">기간</dt><dd class="text-brand-light/90">6개월 · 매월 초 개강</dd>
                 <dt class="text-brand-muted">정원</dt><dd class="text-brand-light/90">3명 소수 정예</dd>
-                <dt class="text-brand-muted">대상</dt><dd class="text-brand-light/90 break-keep">단편 연출 경험자, 장편을 준비 중인 영화감독</dd>
+                <dt class="text-brand-muted">대상</dt><dd class="text-brand-light/90">단편 연출 경험자, <span class="whitespace-nowrap">장편을 준비 중인 영화감독</span></dd>
               </dl>
             </div>
             <div class="lg:col-span-7 lg:pl-12 lg:border-l border-white/[0.07]">
               <h4 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">Curriculum</h4>
-              <ol class="grid sm:grid-cols-2 gap-x-10 font-sans text-[14px] text-brand-light/85">
-                <li class="py-3.5 border-t border-white/[0.07] break-keep">장편 시나리오 완성</li>
-                <li class="py-3.5 border-t border-white/[0.07] break-keep">연출 콘셉트 & 씬 분석</li>
-                <li class="py-3.5 border-t border-white/[0.07] break-keep">제작 · 투자 제안용 자료 완성</li>
-                <li class="py-3.5 border-t border-white/[0.07] break-keep">제작지원 공모 접수용 패키지 작성</li>
-                <li class="py-3.5 border-t border-white/[0.07] break-keep">제작 예산서 작성</li>
-                <li class="py-3.5 border-t border-white/[0.07] break-keep">현업 감독(이지승 대표)의 1:1 피드백</li>
+              <ol class="grid sm:grid-cols-2 gap-x-10 font-sans text-[15px] text-brand-light/90">
+                <li class="py-3.5 border-t border-white/[0.07]">장편 시나리오 완성</li>
+                <li class="py-3.5 border-t border-white/[0.07]">연출 콘셉트 & 씬 분석</li>
+                <li class="py-3.5 border-t border-white/[0.07]">제작 · 투자 제안용 자료 완성</li>
+                <li class="py-3.5 border-t border-white/[0.07]">제작지원 공모 접수용 패키지 작성</li>
+                <li class="py-3.5 border-t border-white/[0.07]">제작 예산서 작성</li>
+                <li class="py-3.5 border-t border-white/[0.07]">현업 감독(이지승 대표)의 1:1 피드백</li>
               </ol>
             </div>
           </div>
         </article>
 
+        <!-- 영상 · 배우 과정 -->
+        <div class="flex items-center gap-4 mt-24 mb-4 fade-up">
+          <h3 class="font-serif text-xl tracking-widest text-brand-light">
+            영상 · 배우 과정
+            <span class="block md:inline font-cinzel text-brand-gold md:ml-1 text-sm md:text-lg whitespace-nowrap"><span class="hidden md:inline">/ </span>Video &amp; Acting</span>
+          </h3>
+          <div class="h-px bg-white/10 flex-grow"></div>
+        </div>
+
+        <div class="fade-up grid md:grid-cols-3 gap-4 mt-8">
+          <article class="border border-white/[0.08] bg-white/[0.02] p-7">
+            <p class="font-cinzel text-[11px] tracking-[0.22em] text-brand-gold/80">Music Video</p>
+            <h4 class="mt-2 font-serif text-[20px] text-white/95">뮤직비디오 클래스</h4>
+            <p class="mt-3 font-sans text-[15px] leading-[1.8] text-[#cfcfcf]">좋아하는 음악을 나만의 영상으로. 기획부터 촬영, 편집, 유튜브 업로드까지 뮤직비디오 제작 전 과정을 배웁니다.</p>
+            <p class="mt-4 font-sans text-[13.5px] text-brand-gold">1인 크리에이터도 혼자 완성 가능</p>
+          </article>
+          <article class="border border-white/[0.08] bg-white/[0.02] p-7">
+            <p class="font-cinzel text-[11px] tracking-[0.22em] text-brand-gold/80">Film Project</p>
+            <h4 class="mt-2 font-serif text-[20px] text-white/95">작품반</h4>
+            <p class="mt-3 font-sans text-[15px] leading-[1.8] text-[#cfcfcf]">현직 영화감독과 함께 2개월(8주) 동안 나만의 단편영화를 만듭니다. 필모그래피가 필요한 배우에게 맞춘 과정입니다.</p>
+            <p class="mt-4 font-sans text-[13.5px] text-brand-gold">2개월 · 8주</p>
+          </article>
+          <article class="border border-white/[0.08] bg-white/[0.02] p-7">
+            <p class="font-cinzel text-[11px] tracking-[0.22em] text-brand-gold/80">Acting</p>
+            <h4 class="mt-2 font-serif text-[20px] text-white/95">배우반</h4>
+            <p class="mt-3 font-sans text-[15px] leading-[1.8] text-[#cfcfcf]">연습실을 넘어 실제 작품 속으로. 하이컨셉픽쳐스가 제작하는 단편영화에 배우로 출연하며 현장 경험을 쌓습니다.</p>
+            <p class="mt-4 font-sans text-[13.5px] text-brand-gold">영화 출연 · 전문가 특강 · 영화제 참여</p>
+          </article>
+        </div>
+
+        <!-- 수료 후 -->
+        <div class="mt-24 fade-up">
+          <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">After the Workshop</h3>
+          <p class="font-serif text-[22px] md:text-[26px] font-light text-white/95">만든 영화는 끝이 아니라 시작입니다.</p>
+          <ul class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.07] border border-white/[0.07]">
+            <li class="bg-[#141414] p-6"><p class="font-cinzel text-brand-gold text-[13px] tracking-[0.2em]">01</p><p class="mt-2 font-sans text-[15.5px] text-white">배급 · 영화제 출품</p><p class="mt-1 font-sans text-[13.5px] leading-relaxed text-[#a8a8a8]">수료작은 전문 독립영화 배급사가 관리하며 영화제 출품을 지원합니다.</p></li>
+            <li class="bg-[#141414] p-6"><p class="font-cinzel text-brand-gold text-[13px] tracking-[0.2em]">02</p><p class="mt-2 font-sans text-[15.5px] text-white">포털 작품 등록</p><p class="mt-1 font-sans text-[13.5px] leading-relaxed text-[#a8a8a8]">완성작을 포털 사이트에 정식 작품으로 등록합니다.</p></li>
+            <li class="bg-[#141414] p-6"><p class="font-cinzel text-brand-gold text-[13px] tracking-[0.2em]">03</p><p class="mt-2 font-sans text-[15.5px] text-white">필모그래피</p><p class="mt-1 font-sans text-[13.5px] leading-relaxed text-[#a8a8a8]">감독·배우·프로듀서 경력으로 쓸 수 있는 실제 작품이 남습니다.</p></li>
+            <li class="bg-[#141414] p-6"><p class="font-cinzel text-brand-gold text-[13px] tracking-[0.2em]">04</p><p class="mt-2 font-sans text-[15.5px] text-white">옴니버스 장편</p><p class="mt-1 font-sans text-[13.5px] leading-relaxed text-[#a8a8a8]">우수작은 옴니버스 장편영화 프로젝트에 참여합니다.</p></li>
+          </ul>
+        </div>
+
+        <!-- 자주 묻는 질문 -->
+        <div class="mt-24 fade-up" id="faq">
+          <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">FAQ</h3>
+          <p class="font-serif text-[22px] md:text-[26px] font-light text-white/95 mb-8">자주 묻는 질문</p>
+          <div class="faq border-t border-white/[0.08]">
+            <details>
+              <summary><span>영화를 한 번도 <span class="whitespace-nowrap">만들어 본 적이</span> 없어도 되나요?</span></summary>
+              <p>네. 감독 입문반은 처음 시작하는 분을 위한 과정으로, 기획·시나리오부터 촬영·편집까지 10분 이내 단편영화 한 편을 직접 완성합니다. 감독 고급반만 단편영화를 한 편 이상 만들어 본 분이 수강할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>다음 개강은 언제인가요?</summary>
+              <p>2027년 1월 첫째 주에 개강합니다. 등록 기간은 2026년 12월 21일부터 31일까지입니다. 장편 준비반은 매월 초 개강합니다.</p>
+            </details>
+            <details>
+              <summary>수업 기간과 시간은 어떻게 되나요?</summary>
+              <p>감독 입문반·고급반은 4개월(주 4시간), 프로듀서반은 3개월(주 3시간), 장편 준비반은 6개월, 작품반은 2개월(8주) 과정입니다. 한 달은 4주 기준입니다.</p>
+            </details>
+            <details>
+              <summary>수강료는 얼마인가요?</summary>
+              <p>과정마다 다릅니다. 수강 신청서를 남기시거나 이메일(highconceptworkshop@gmail.com), 인스타그램 @highconceptworkshop DM으로 문의해 주시면 자세히 안내해 드립니다.</p>
+            </details>
+            <details>
+              <summary>나이나 전공 제한이 있나요?</summary>
+              <p>없습니다. 학력, 연령, 성별과 관계없이 누구나 수강할 수 있습니다. 영화과 입시를 위해 현장 경험과 필모그래피가 필요한 분도 함께합니다.</p>
+            </details>
+            <details>
+              <summary>완성한 작품은 어떻게 되나요?</summary>
+              <p>수료작은 전문 독립영화 배급사를 통해 관리되며 영화제 출품을 지원하고, 포털 사이트에 정식 작품으로 등록합니다. 우수작은 옴니버스 장편영화 프로젝트에 참여합니다.</p>
+            </details>
+            <details>
+              <summary>수업은 어디에서 하나요?</summary>
+              <p>서울 강남구 본사와 중구 제작사무실에서 진행합니다. 정확한 주소는 페이지 맨 아래에 있습니다.</p>
+            </details>
+          </div>
+        </div>
+
         <!-- 모집 대상 + 신청 -->
         <div class="mt-24 grid lg:grid-cols-12 gap-14 fade-up">
           <div class="lg:col-span-6">
             <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">Who it's for</h3>
-            <ul class="space-y-3.5 font-sans text-[14.5px] font-light text-[#c4c4c4]">
-              <li class="flex gap-3 break-keep"><span class="mt-[0.7em] w-3 h-px bg-brand-gold/60 shrink-0"></span>영화감독, 영화 프로듀서가 되고 싶은 분</li>
-              <li class="flex gap-3 break-keep"><span class="mt-[0.7em] w-3 h-px bg-brand-gold/60 shrink-0"></span>영화제에 출품할 작품을 만들고 싶은 분</li>
-              <li class="flex gap-3 break-keep"><span class="mt-[0.7em] w-3 h-px bg-brand-gold/60 shrink-0"></span>독립영화 현장 경험과 필모그래피가 필요한 분</li>
-              <li class="flex gap-3 break-keep"><span class="mt-[0.7em] w-3 h-px bg-brand-gold/60 shrink-0"></span>영화 제작을 취미로 시작해보고 싶은 분</li>
+            <ul class="space-y-3.5 font-sans text-[15.5px] text-[#d2d2d2]">
+              <li class="flex gap-3"><span class="mt-[0.75em] w-3 h-px bg-brand-gold/70 shrink-0"></span>영화감독, 영화 프로듀서가 되고 싶은 분</li>
+              <li class="flex gap-3"><span class="mt-[0.75em] w-3 h-px bg-brand-gold/70 shrink-0"></span>영화제 출품을 위한 작품이 필요한 분</li>
+              <li class="flex gap-3"><span class="mt-[0.75em] w-3 h-px bg-brand-gold/70 shrink-0"></span><span>영화과 입시를 위한 현장 경험과 <span class="whitespace-nowrap">필모그래피가 필요한 분</span></span></li>
+              <li class="flex gap-3"><span class="mt-[0.75em] w-3 h-px bg-brand-gold/70 shrink-0"></span>필모그래피를 쌓고 싶은 배우</li>
+              <li class="flex gap-3"><span class="mt-[0.75em] w-3 h-px bg-brand-gold/70 shrink-0"></span>영화 제작을 취미로 시작해 보고 싶은 분</li>
             </ul>
-            <p class="mt-6 font-sans text-[13px] text-brand-muted">나이, 학력, 성별은 전혀 상관없습니다.</p>
+            <p class="mt-6 font-sans text-[14px] text-brand-muted">학력, 연령, 성별은 전혀 상관없습니다.</p>
           </div>
 
           <div class="lg:col-span-6 lg:pl-14 lg:border-l border-white/[0.07]">
             <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">Apply</h3>
-            <div class="flex flex-col sm:flex-row gap-3">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-3 bg-brand-gold text-brand-black font-sans text-[13px] tracking-[0.12em] px-7 py-3.5 rounded-[2px] hover:bg-[#d4b273] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] transition-colors">
+                class="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-brand-gold text-brand-black font-sans text-[14px] font-medium tracking-[0.1em] px-7 py-3.5 rounded-[2px] hover:bg-[#d4b273] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] transition-colors">
                 수강 신청하기
                 <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg>
               </a>
               <a href="https://www.instagram.com/highconceptworkshop/" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-3 border border-brand-gold/60 text-brand-gold font-sans text-[13px] tracking-[0.08em] px-7 py-3.5 rounded-[2px] hover:bg-brand-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors">
+                class="inline-flex items-center justify-center gap-3 border border-brand-gold/60 text-brand-gold font-sans text-[14px] tracking-[0.06em] px-7 py-3.5 rounded-[2px] hover:bg-brand-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
                 @highconceptworkshop
               </a>
             </div>
-            <dl class="mt-9 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 font-sans text-[13.5px]">
+            <dl class="mt-9 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 font-sans text-[14.5px]">
               <dt class="text-brand-muted">문의</dt>
               <dd class="text-brand-light/90">
-                <a href="mailto:sujikyu@naver.com" class="hover:text-brand-gold transition-colors break-all">sujikyu@naver.com</a>
+                <a href="mailto:highconceptworkshop@gmail.com" class="hover:text-brand-gold transition-colors break-all">highconceptworkshop@gmail.com</a>
               </dd>
               <dt class="text-brand-muted">장소</dt>
-              <dd class="text-brand-light/90 break-keep">본사 · 서울특별시 강남구 선릉로141길 18-8, 2층<br />제작사무실 · 서울특별시 중구 동호로8가길 39, 1층</dd>
+              <dd class="text-brand-light/90">본사 · 서울특별시 강남구 <span class="whitespace-nowrap">선릉로141길 18-8, 2층</span><br />제작사무실 · 서울특별시 중구 <span class="whitespace-nowrap">동호로8가길 39, 1층</span></dd>
             </dl>
           </div>
         </div>
@@ -2277,6 +2591,11 @@
       </div>
     </section>
 
+    <div id="sticky-apply" aria-label="워크샵 신청">
+      <div class="sa-t"><b>2027년 1월 개강 워크샵</b><span>등록 12월 21일 ~ 31일</span></div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer" tabindex="-1">수강 신청</a>
+    </div>
+
     <footer
       class="w-full bg-[#111111] py-12 text-center relative z-20 border-t border-white/5"
     >
@@ -2285,12 +2604,15 @@
           HIGH CONCEPT PICTURES
         </h2>
         <p class="font-serif text-sm text-brand-muted mb-8">
-          (주)하이컨셉픽쳐스 High Concept Pictures · 대표 이지승
+          (주)하이컨셉픽쳐스 <span class="whitespace-nowrap">High Concept Pictures</span><span class="hidden sm:inline"> · </span><span class="block sm:inline">대표 이지승</span>
         </p>
-        <address class="not-italic mb-8 flex flex-col sm:flex-row justify-center gap-x-10 gap-y-3 font-sans text-[12.5px] text-brand-light/55 break-keep">
-          <span><span class="font-cinzel text-[10.5px] tracking-[0.2em] text-brand-gold/70 mr-2">Head Office</span>서울특별시 강남구 선릉로141길 18-8, 2층</span>
-          <span><span class="font-cinzel text-[10.5px] tracking-[0.2em] text-brand-gold/70 mr-2">Production Office</span>서울특별시 중구 동호로8가길 39, 1층</span>
+        <address class="not-italic mb-6 flex flex-col sm:flex-row justify-center gap-x-10 gap-y-3 font-sans text-[13px] text-brand-light/65 break-keep">
+          <span><span class="font-cinzel text-[10.5px] tracking-[0.2em] text-brand-gold/70 mr-2">Head Office</span>서울특별시 강남구 <span class="whitespace-nowrap">선릉로141길 18-8, 2층</span></span>
+          <span><span class="font-cinzel text-[10.5px] tracking-[0.2em] text-brand-gold/70 mr-2">Production Office</span>서울특별시 중구 <span class="whitespace-nowrap">동호로8가길 39, 1층</span></span>
         </address>
+        <p class="mb-6 px-6 font-sans text-[12px] leading-[1.9] text-brand-light/50 break-keep">
+          <span class="block md:inline whitespace-nowrap">사업자등록번호 478-81-01517</span><span class="hidden md:inline mx-2 text-white/20">|</span><span class="block md:inline whitespace-nowrap">이메일 <a href="mailto:highconceptworkshop@gmail.com" class="hover:text-brand-gold transition-colors">highconceptworkshop@gmail.com</a></span>
+        </p>
         <p class="font-sans text-xs text-brand-light/30 tracking-wider">
           &copy; 2026 High Concept Pictures. All Rights Reserved.
         </p>
@@ -2310,6 +2632,7 @@
         function settleLogo() {
           slot.appendChild($("#logo-box"));
           fly.remove();
+          window.hcpReel && window.hcpReel.afterLogo();
         }
 
         // 첫 화면 배경: 작품 스틸이 천천히 바뀜
@@ -2474,6 +2797,208 @@
       });
     </script>
     <script>
+      // 감독 영상: 웹은 로고가 로켓처럼 발사된 자리에, 폰은 첫 스크롤 섹션에
+      (function () {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const isWeb = () => window.matchMedia("(min-width: 768px)").matches;
+        const track = (name) => window.gtag && gtag("event", name, { video: "reel-06" });
+        let userMute = null; // 방문자가 직접 소리를 켜거나 끄면 그 선택을 따름
+        const players = [];
+
+        function load(v) { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; } }
+
+        function setup(root) {
+          const v = root.querySelector("video"), snd = root.querySelector(".rv-snd"), pp = root.querySelector(".rv-pp");
+          const p = { root, v, started: false, blocked: false, autoPaused: false, userPaused: false };
+          p.paint = function () {
+            snd.classList.toggle("is-muted", v.muted);
+            snd.setAttribute("aria-label", v.muted ? "소리 켜기" : "소리 끄기");
+            snd.setAttribute("aria-pressed", String(v.muted));
+            root.classList.toggle("is-paused", p.started && v.paused);
+            pp.setAttribute("aria-label", v.paused ? "재생" : "일시정지");
+          };
+          snd.addEventListener("click", (e) => {
+            e.stopPropagation();
+            v.muted = !v.muted; userMute = v.muted; p.blocked = false;
+            if (v.paused && !p.userPaused) v.play().catch(() => {});
+            p.paint(); track(v.muted ? "reel_mute" : "reel_unmute");
+          });
+          pp.addEventListener("click", () => {
+            if (v.paused) { p.userPaused = false; v.play().catch(() => {}); track("reel_play"); }
+            else { p.userPaused = true; v.pause(); }
+            pp.classList.add("flash"); clearTimeout(p.ft); p.ft = setTimeout(() => pp.classList.remove("flash"), 700);
+          });
+          ["play", "pause", "volumechange"].forEach((ev) => v.addEventListener(ev, p.paint));
+          p.start = function () {
+            load(v); p.started = true;
+            if (reduce) { p.paint(); return; } // 움직임 줄이기 설정이면 자동 재생 안 함
+            v.muted = userMute === null ? false : userMute;
+            v.play().then(() => track("reel_autoplay")).catch(() => {
+              // 브라우저가 소리 있는 자동 재생을 막으면 소리 없이 먼저 틀고, 첫 클릭 때 소리를 켬
+              v.muted = true; p.blocked = true; p.paint(); v.play().catch(() => {});
+            });
+            p.paint();
+          };
+          // 화면에서 벗어나면 멈추고, 다시 보이면 이어서
+          new IntersectionObserver((es) => {
+            const r = es[0].intersectionRatio;
+            if (!p.started || reduce) return;
+            if (r < 0.2 && !v.paused) { v.pause(); p.autoPaused = true; }
+            else if (r > 0.5 && p.autoPaused && !p.userPaused) { p.autoPaused = false; v.play().catch(() => {}); }
+          }, { threshold: [0, 0.2, 0.5, 1] }).observe(root);
+          players.push(p);
+          return p;
+        }
+
+        function unlock(e) {
+          if (e.target.closest && e.target.closest(".rv-snd, .rv-pp")) return;
+          players.forEach((p) => {
+            if (p.blocked && userMute === null) { p.v.muted = false; p.blocked = false; p.paint(); if (p.v.paused && !p.userPaused && !p.autoPaused) p.v.play().catch(() => {}); }
+          });
+        }
+        ["click", "keydown", "touchend"].forEach((ev) => document.addEventListener(ev, unlock, true));
+
+        // ---------- 웹 ----------
+        const reelWeb = document.getElementById("reel-web");
+        const web = reelWeb && setup(reelWeb);
+        if (web) {
+          // 양옆 흐린 배경: 같은 영상을 아주 작은 캔버스에 그려 크게 흐림 (영상 한 번만 받음)
+          const cv = reelWeb.querySelector(".rv-bg"), cx = cv.getContext("2d");
+          let raf = 0;
+          const draw = () => {
+            const v = web.v;
+            if (v.readyState >= 2) {
+              const s = Math.max(cv.width / v.videoWidth, cv.height / v.videoHeight), w = v.videoWidth * s, h = v.videoHeight * s;
+              cx.drawImage(v, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+            }
+            raf = v.paused ? 0 : requestAnimationFrame(draw);
+          };
+          const poster = new Image(); poster.src = web.v.poster;
+          poster.onload = () => { const s = Math.max(64 / poster.width, 36 / poster.height); cx.drawImage(poster, (64 - poster.width * s) / 2, (36 - poster.height * s) / 2, poster.width * s, poster.height * s); };
+          web.v.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(draw); });
+          web.v.addEventListener("seeked", draw);
+          if (isWeb()) load(web.v); // 오프닝이 도는 동안 미리 받아 둠
+        }
+
+        let swapped = false;
+        function afterLogo() {
+          if (!web || swapped || !isWeb()) return;
+          setTimeout(launch, reduce ? 0 : 1100);
+        }
+
+        function launch() {
+          if (swapped || !isWeb()) return; swapped = true;
+          const hero = document.getElementById("hero"), slot = document.getElementById("logo-slot"), box = document.getElementById("logo-box");
+          const hc = hero.querySelector(".hero-content"), nav = document.getElementById("navbar");
+          // 프레임 크기: 남은 문구·버튼과 메뉴 바를 빼고 남는 높이에 맞춤
+          const rest = hc.getBoundingClientRect().height - slot.getBoundingClientRect().height + nav.getBoundingClientRect().height + 120;
+          hero.style.setProperty("--rw-rest", Math.round(rest) + "px");
+          const g = window.gsap;
+          if (reduce || !g || !box || window.scrollY > 40) {
+            hero.classList.add("rw-on"); reelWeb.classList.add("is-open"); box && box.remove(); web.start(); return;
+          }
+          hero.classList.add("rw-on"); const T = reelWeb.getBoundingClientRect(); hero.classList.remove("rw-on");
+          const s0 = slot.getBoundingClientRect(), b0 = box.getBoundingClientRect();
+          // 로고를 화면 위에 띄워서 (자리가 접혀도 잘리지 않게) 발사
+          g.killTweensOf("#p-rocket, #p-flame, #p-planet, #p-x, #p-o, #p-tri");
+          document.body.appendChild(box);
+          Object.assign(box.style, { position: "fixed", left: b0.left + "px", top: b0.top + "px", width: b0.width + "px", height: b0.height + "px", margin: 0, zIndex: 45, pointerEvents: "none" });
+          const navImg = document.querySelector('#navbar a[href="#hero"] img'), n0 = navImg.getBoundingClientRect();
+          const words = ["#w-high", "#w-concept", "#w-pictures", "#p-planet", "#p-x", "#p-o", "#p-tri"];
+          // 로고 자리를 비우는 순간, 영상 자리가 같은 크기로 그 자리를 그대로 이어받음 (아래 문구가 튀지 않게)
+          g.set(slot, { height: 0 });
+          g.set(reelWeb, { width: s0.width, height: s0.height, marginBottom: 0 });
+          const ln = reelWeb.querySelector(".rv-ln"), rvb = reelWeb.querySelector(".rv-box");
+          const tl = g.timeline({ onComplete() {
+            hero.classList.add("rw-on"); reelWeb.classList.add("is-open");
+            g.set([slot, reelWeb], { clearProps: "width,height,marginBottom" });
+            g.set(rvb, { clearProps: "clipPath" });
+            box.remove();
+          } });
+          const navFlash = (at) => tl.fromTo(navImg, { filter: "brightness(1)" }, { filter: "brightness(2.2) drop-shadow(0 0 10px rgba(227,200,143,.85))", duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", clearProps: "filter" }, at);
+          // 글자와 구름은 연기처럼 천천히 흩어짐
+          const dissolve = (at) => tl
+            .to(["#p-cloud-l", "#p-cloud-r"], { scale: 1.4, transformOrigin: "75% 85%", opacity: 0, filter: "blur(10px)", duration: 1.6, ease: "power2.out" }, at)
+            .to(words, { opacity: 0, y: 10, filter: "blur(10px)", duration: 1.0, ease: "sine.inOut", stagger: 0.07 }, at + 0.05);
+          tl.to("#logo-glow", { opacity: 0, duration: 0.5, ease: "sine.out" }, 0);
+
+          // 로켓이 떠올라 곡선을 그리며 메뉴 로고로 날아가 안착, 글자는 흩어짐
+          const rx = b0.left + b0.width * 0.754, ry = b0.top + b0.height * 0.37;
+          const dx = n0.left + n0.width * 0.72 - rx, dy = n0.top + n0.height * 0.45 - ry;
+          const rk = ["#p-rocket", "#p-flame"];
+          tl.to(rk, { x: 1, duration: 0.05, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0)
+            .to(rk, { y: dy, duration: 1.4, ease: "power2.out" }, 0.45)
+            .to(rk, { x: dx, duration: 1.4, ease: "power2.in" }, 0.45)
+            .to(rk, { rotation: -62, scale: 0.12, transformOrigin: "75.4% 37%", duration: 1.4, ease: "power1.in" }, 0.45)
+            .to(rk, { opacity: 0, duration: 0.3, ease: "sine.in" }, 1.6);
+          dissolve(0.5);
+          navFlash(1.75);
+          tl
+            // 3. 영상 자리가 로고 크기에서 영상 크기로 부드럽게 넓어지고, 그 사이 금색 선이 그어졌다가 화면이 열림
+            .to(reelWeb, { width: T.width, height: T.height, marginBottom: 26, duration: 1.5, ease: "power2.inOut" }, 1.0)
+            .to(ln, { scaleX: 1, duration: 0.9, ease: "power2.out" }, 1.25)
+            .add(() => web.start(), 1.6)
+            .fromTo(rvb, { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power2.inOut" }, 1.6)
+            .to(ln, { opacity: 0, duration: 0.8, ease: "sine.out" }, 1.9)
+            .fromTo(reelWeb.querySelectorAll(".br"), { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out", stagger: 0.06 }, 2.4)
+            .fromTo(reelWeb.querySelectorAll(".rv-snd, .rv-cap"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.out" }, 2.6);
+        }
+
+        // ---------- 폰 ----------
+        const talk = document.getElementById("talk");
+        const ph = talk && setup(talk.querySelector(".rv"));
+        if (ph) {
+          const fr = ph.root, q = (s) => fr.querySelector(s);
+          let done = false, tl = null;
+          const build = () => window.gsap.timeline({ paused: true, onComplete() { done = true; fr.classList.add("is-open"); } })
+            .to(q(".rv-ln"), { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0)
+            .add(() => ph.start(), 0.35)
+            .fromTo(q(".rv-box"), { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.0, ease: "power2.inOut" }, 0.35)
+            .to(q(".rv-ln"), { opacity: 0, duration: 0.6, ease: "sine.out" }, 0.55)
+            .to(fr.querySelectorAll(".br"), { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.9)
+            .fromTo(q(".rv-snd"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 1.0);
+          // 가까워지면 미리 받아 둠
+          new IntersectionObserver((es) => { if (es[0].isIntersecting && !isWeb()) load(ph.v); }, { rootMargin: "100% 0px" }).observe(talk);
+          // 스크롤 중에는 빈 금색 틀만 보이고, 영상이 제자리에 멈춰 섰을 때 켜짐
+          let ratio = 0;
+          const open = () => {
+            if (done || isWeb() || touching) return;
+            const t = talkTop(), vh = window.innerHeight;
+            if (!(Math.abs(t) < vh * 0.06 || ratio >= 0.97)) return;
+            if (reduce || !window.gsap) { done = true; fr.classList.add("is-open"); ph.start(); return; }
+            if (!tl) tl = build();
+            tl.play();
+          };
+          new IntersectionObserver((es) => {
+            ratio = es[0].intersectionRatio;
+            // 다 켜지기 전에 휙 지나가 버리면 되감아 두고, 돌아와 멈췄을 때 다시 켜짐
+            if (!done && ratio < 0.15 && tl && tl.progress() > 0) { tl.pause(0); ph.v.pause(); }
+          }, { threshold: [0, 0.15, 0.6, 0.97, 1] }).observe(fr);
+
+          // 스크롤이 어중간한 곳에서 멈춰 영상이 잘려 보이면, 영상 섹션에 부드럽게 맞춰 줌
+          const talkTop = () => { let y = 0, el = talk; while (el) { y += el.offsetTop; el = el.offsetParent; } return y - window.scrollY; };
+          let tmr = 0, touching = false, dir = 1, lastY = window.scrollY;
+          window.addEventListener("scroll", () => { const y = window.scrollY; if (Math.abs(y - lastY) > 2) dir = y > lastY ? 1 : -1; lastY = y; }, { passive: true });
+          const snap = () => {
+            if (touching || isWeb()) return false;
+            const r = { top: talkTop() }, vh = window.innerHeight;
+            if (Math.abs(r.top) < 4) return false;
+            // 내려가는 중이면 아래에서 올라오는 영상에, 올라가는 중이면 위에서 내려오는 영상에만 맞춤 (읽으려고 지나가는 건 막지 않음)
+            const hit = dir > 0 ? r.top > 0 && r.top < vh * 0.55 : r.top < 0 && r.top > -vh * 0.45;
+            if (!hit) return false;
+            window.scrollTo({ top: window.scrollY + r.top, behavior: reduce ? "auto" : "smooth" });
+            return true;
+          };
+          const later = () => { clearTimeout(tmr); tmr = setTimeout(() => { if (!snap()) open(); }, 160); };
+          window.addEventListener("scroll", later, { passive: true });
+          window.addEventListener("touchstart", () => { touching = true; clearTimeout(tmr); }, { passive: true });
+          window.addEventListener("touchend", () => { touching = false; later(); }, { passive: true });
+        }
+
+        window.hcpReel = { afterLogo };
+      })();
+    </script>
+    <script>
       const contactForm = document.getElementById("contact-form");
       const submitBtn = document.getElementById("submit-btn");
       const btnText = document.getElementById("btn-text");
@@ -2565,7 +3090,7 @@
       }
 
       const initSeamlessTransitions = function () {
-        const sections = document.querySelectorAll("header, section, footer");
+        const sections = [...document.querySelectorAll("header, section, footer")].filter((s) => getComputedStyle(s).display !== "none");
         sections.forEach(function (sec, i) {
           sec.style.position = "relative";
           sec.style.zIndex = i + 10;
@@ -2578,6 +3103,8 @@
             const windowHeight = window.innerHeight;
             sections.forEach(function (sec, i) {
               const nextSec = sections[i + 1];
+              // 높이가 낮은 개강 띠는 가라앉으면 다음 섹션에 가려지고 흐려져서 제외
+              if (sec.id === "next-class") return;
               if (nextSec) {
                 const nextRect = nextSec.getBoundingClientRect();
                 if (nextRect.top < windowHeight && nextRect.top > 0) {
@@ -3124,14 +3651,31 @@
       ffOpen(moviesData[0].id);
     </script>
     <script>
+      // 휴대폰 하단 신청 바: 첫 화면·워크샵·문의·푸터가 화면에 없을 때만 보임
+      (function () {
+        const bar = document.getElementById("sticky-apply");
+        if (!bar || !("IntersectionObserver" in window)) return;
+        const link = bar.querySelector("a");
+        const watch = ["#hero", "#next-class", "#academy", "#contact", "footer"].map((q) => document.querySelector(q)).filter(Boolean);
+        const seen = new Set();
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
+          const show = seen.size === 0 && !document.getElementById("intro-overlay");
+          bar.classList.toggle("show", show);
+          link.tabIndex = show ? 0 : -1;
+        });
+        watch.forEach((el) => io.observe(el));
+      })();
+
       // 방문자 분석: 워크샵 신청·인스타그램 링크 클릭을 위치와 함께 기록
       document.addEventListener("click", function (e) {
         const a = e.target.closest("a[href]");
         if (!a || !window.gtag) return;
         const href = a.getAttribute("href");
-        const where = a.closest("#navbar") ? "nav" : a.closest("#hero") ? "hero" : a.closest("#academy") ? "workshop" : a.closest("footer") ? "footer" : "page";
+        const where = a.closest("#navbar") ? "nav" : a.closest("#hero") ? "hero" : a.closest("#next-class") ? "band" : a.closest("#sticky-apply") ? "sticky" : a.closest("#academy") ? "workshop" : a.closest("footer") ? "footer" : "page";
         if (/linktr\.ee|forms\.gle|docs\.google\.com\/forms/.test(href)) gtag("event", "apply_click", { location: where, link_url: href });
         else if (/instagram\.com/.test(href)) gtag("event", "instagram_click", { location: where });
+        else if (/youtube\.com|youtu\.be/.test(href)) gtag("event", "youtube_click", { location: where });
       });
     </script>
   </body>

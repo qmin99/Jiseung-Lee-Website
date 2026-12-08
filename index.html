@@ -292,6 +292,18 @@
         border-color: #c5a059;
       }
 
+      /* 문의 유형 드롭다운 (문장 속) */
+      .dd { position: relative; display: inline-block; vertical-align: baseline; }
+      .dd-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; border: none; border-bottom: 1px solid rgba(197, 160, 89, 0.6); color: #c5a059; padding: 0 0.1em 0.1em; font: inherit; cursor: pointer; transition: border-color 0.3s; }
+      .dd-btn:focus-visible, .dd.open .dd-btn { outline: none; border-bottom-color: #c5a059; }
+      .dd-btn svg { width: 12px; height: 12px; flex-shrink: 0; transition: transform 0.25s; }
+      .dd.open .dd-btn svg { transform: rotate(180deg); }
+      .dd-list { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); min-width: 15rem; text-align: left; font-family: "Noto Sans KR", sans-serif; background: #1b1b1b; border: 1px solid rgba(197, 160, 89, 0.35); border-radius: 2px; padding: 6px 0; list-style: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+      .dd.open .dd-list { opacity: 1; transform: none; pointer-events: auto; }
+      .dd-list li { padding: 0.8rem 1.1rem; font-size: 14px; color: #cfcfcf; cursor: pointer; }
+      .dd-list li:hover, .dd-list li.active, .dd-list li[aria-selected="true"] { color: #c5a059; }
+      .dd-list li:hover, .dd-list li.active { background: rgba(197, 160, 89, 0.1); }
+
       .scroll-indicator {
         animation: bounce 2s infinite;
       }
@@ -2141,7 +2153,7 @@
                 <li class="py-3.5 border-t border-white/[0.07] break-keep">제작 · 투자 제안용 자료 완성</li>
                 <li class="py-3.5 border-t border-white/[0.07] break-keep">제작지원 공모 접수용 패키지 작성</li>
                 <li class="py-3.5 border-t border-white/[0.07] break-keep">제작 예산서 작성</li>
-                <li class="py-3.5 border-t border-white/[0.07] break-keep">현업 감독(이지승 학장)의 1:1 피드백</li>
+                <li class="py-3.5 border-t border-white/[0.07] break-keep">현업 감독(이지승 대표)의 1:1 피드백</li>
               </ol>
             </div>
           </div>
@@ -2188,17 +2200,34 @@
     </section>
 
     <section id="contact" class="w-full bg-[#161616] relative z-10">
-      <div class="py-32 px-6 max-w-2xl mx-auto text-center fade-up">
+      <div class="py-28 md:py-32 px-6 max-w-2xl mx-auto text-center fade-up">
         <h3 class="font-cinzel text-sm text-brand-gold tracking-[0.3em] mb-2">
           CONTACT
         </h3>
-        <h2 class="font-serif text-3xl md:text-4xl font-light mb-12">문의</h2>
+        <h2 class="font-serif text-3xl md:text-4xl font-light">문의</h2>
+        <p class="mt-6 font-sans text-[15px] font-light text-[#bdbdbd] leading-[1.9] break-keep">
+          궁금하신 점을 문의 폼으로 남겨 주시면,<br class="hidden sm:block" />
+          내용을 꼼꼼히 살펴본 뒤 더 자세하고 빠르게 안내해 드리겠습니다.<br />
+          <span class="text-brand-muted">워크샵 수강부터 제작·협업 제안까지, 편하게 문의해 주세요.</span>
+        </p>
         <form
           id="contact-form"
           action="https://formspree.io/f/mnjbgkeg"
           method="POST"
-          class="space-y-8 text-left font-sans text-sm"
+          class="mt-12 space-y-8 text-left font-sans text-sm"
         >
+          <div class="font-serif text-[20px] md:text-[23px] font-light text-[#d8d8d8] text-center leading-[1.8] break-keep">
+            <div class="dd" id="inquiry-type">
+              <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="문의 유형"><span class="dd-val">워크샵 수강</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+              <ul class="dd-list" role="listbox" aria-label="문의 유형">
+                <li role="option" aria-selected="true">워크샵 수강</li>
+                <li role="option">워크샵 일정 · 장소</li>
+                <li role="option">영화 제작 · 협업</li>
+                <li role="option">기타 사항</li>
+              </ul>
+              <input type="hidden" name="type" value="워크샵 수강" />
+            </div><span class="whitespace-nowrap ml-1.5">에 대해 문의드립니다.</span>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <input type="text" name="name" placeholder="이름 (Name)" required />
             <input
@@ -2211,10 +2240,10 @@
           <textarea
             name="message"
             rows="4"
-            placeholder="메시지 (Message)"
+            placeholder="문의 내용"
             required
           ></textarea>
-          <div class="text-center pt-4">
+          <div class="text-center pt-2">
             <button
               id="submit-btn"
               type="submit"
@@ -2284,7 +2313,9 @@
         }
 
         // 첫 화면 배경: 작품 스틸이 천천히 바뀜
+        let stillsOn = false, idleOn = false;
         function startStills() {
+          if (stillsOn) return; stillsOn = true;
           const imgs = [...document.querySelectorAll(".hero-stills img")];
           const loop = gsap.timeline({ repeat: -1 });
           imgs.forEach((img, i) => {
@@ -2297,6 +2328,7 @@
 
         // 조립이 끝난 로고가 계속 살아 있게: 로켓 호버, 불꽃 일렁임, 장식 둥실
         function startIdle() {
+          if (idleOn) return; idleOn = true;
           gsap.to("#p-rocket, #p-flame", { yPercent: -1.4, duration: 2.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
           gsap.to("#p-flame", { scaleY: 1.06, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
           gsap.to("#p-planet", { yPercent: 1, rotation: 4, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
@@ -2314,14 +2346,21 @@
             .add(() => { document.body.style.overflow = ""; }, at + 0.4);
         }
 
-        // 움직임 줄이기 설정이면 로딩 없이 바로 첫 화면
-        if (reduceMotion) {
+        // 같은 창(탭)에서 이미 오프닝을 봤으면 새로고침·뒤로 가기 때 다시 틀지 않음
+        const SEEN_KEY = "hcp-intro-seen";
+        let seen = false;
+        try { seen = sessionStorage.getItem(SEEN_KEY) === "1"; } catch (e) {}
+
+        // 움직임 줄이기 설정이거나 이미 본 창이면 로딩 없이 바로 첫 화면
+        if (reduceMotion || seen) {
           overlay.remove();
           gsap.set(".logo-box .part", { opacity: 1 });
           settleLogo();
-          gsap.set(".hero-stills img:first-child", { opacity: 0.55 });
+          if (reduceMotion) gsap.set(".hero-stills img:first-child", { opacity: 0.55 });
+          else { startStills(); startIdle(); }
           return;
         }
+        try { sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
 
         document.body.style.overflow = "hidden";
         window.scrollTo(0, 0);
@@ -2349,6 +2388,7 @@
 
         const assets = [...posterContainer.querySelectorAll("img"), ...document.querySelectorAll("#logo-box img")];
         const loaded = Promise.all(assets.map((img) => (img.decode ? img.decode() : Promise.resolve()).catch(() => {})));
+        let introTl = null, lastSpace = 0;
         play();
 
         function play() {
@@ -2406,6 +2446,30 @@
 
         // --- 4. 메뉴 · 문구 · 버튼 등장 ---
         heroIn(tl, D + 1.0);
+        introTl = tl;
+        }
+
+        // 스페이스바 두 번(0.5초 안에) 누르면 오프닝 건너뛰기
+        function onSkipKey(e) {
+          if (!overlay.isConnected) { document.removeEventListener("keydown", onSkipKey); return; }
+          if (e.code !== "Space" && e.key !== " ") return;
+          e.preventDefault();
+          const now = performance.now();
+          if (now - lastSpace < 500) skipIntro();
+          lastSpace = now;
+        }
+        document.addEventListener("keydown", onSkipKey);
+        function skipIntro() {
+          document.removeEventListener("keydown", onSkipKey);
+          if (!introTl || !overlay.isConnected) return;
+          introTl.progress(1, true).kill();
+          gsap.killTweensOf(fly);
+          gsap.set("#logo-glow", { opacity: 0.1 });
+          overlay.remove();
+          if (fly.isConnected) settleLogo();
+          startStills();
+          startIdle();
+          document.body.style.overflow = "";
         }
       });
     </script>
@@ -2414,6 +2478,36 @@
       const submitBtn = document.getElementById("submit-btn");
       const btnText = document.getElementById("btn-text");
       const btnSpinner = document.getElementById("btn-spinner");
+
+      // 문의 유형 드롭다운: 클릭·키보드(↑↓ Enter Esc)로 고르고, 고른 값은 숨은 칸(type)으로 함께 전송
+      const dd = document.getElementById("inquiry-type");
+      if (dd) {
+        const ddBtn = dd.querySelector(".dd-btn"), ddVal = dd.querySelector(".dd-val"), ddHid = dd.querySelector('input[type="hidden"]');
+        const items = [...dd.querySelectorAll("li")];
+        let idx = 0;
+        const setOpen = (o) => { dd.classList.toggle("open", o); ddBtn.setAttribute("aria-expanded", o); if (!o) items.forEach((li) => li.classList.remove("active")); };
+        const pick = (li, focus = true) => {
+          items.forEach((x) => x.setAttribute("aria-selected", x === li));
+          ddVal.textContent = ddHid.value = li.textContent.trim();
+          setOpen(false);
+          if (focus) ddBtn.focus();
+        };
+        ddBtn.addEventListener("click", () => setOpen(!dd.classList.contains("open")));
+        items.forEach((li) => li.addEventListener("click", () => pick(li)));
+        ddBtn.addEventListener("keydown", (e) => {
+          if (!["ArrowDown", "ArrowUp", "Enter", " ", "Escape"].includes(e.key)) return;
+          e.preventDefault();
+          if (e.key === "Escape") return setOpen(false);
+          if (!dd.classList.contains("open")) { setOpen(true); idx = Math.max(0, items.findIndex((x) => x.getAttribute("aria-selected") === "true")); }
+          else if (e.key === "ArrowDown") idx = (idx + 1) % items.length;
+          else if (e.key === "ArrowUp") idx = (idx - 1 + items.length) % items.length;
+          else return pick(items[idx]);
+          items.forEach((x, i) => x.classList.toggle("active", i === idx));
+        });
+        document.addEventListener("click", (e) => { if (!dd.contains(e.target)) setOpen(false); });
+        // 보내고 나서 폼을 비우면 첫 항목으로 되돌림
+        contactForm && contactForm.addEventListener("reset", () => setTimeout(() => pick(items[0], false)));
+      }
 
       if (contactForm) {
         contactForm.addEventListener("submit", async (e) => {

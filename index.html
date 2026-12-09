@@ -2627,6 +2627,8 @@
         const decos = ["#p-planet", "#p-x", "#p-o", "#p-tri"];
         const heroBits = ".hero-tagline, .hero-sub, .hero-ctas, .hero-scroll";
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // 새로고침·다시 방문 때 예전에 보던 위치로 가지 않고 항상 첫 화면부터
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
         // 로고를 첫 화면 자리에 넣고 고정 해제 (이후 창 크기가 바뀌어도 자연스럽게 따라감)
         function settleLogo() {
@@ -2660,13 +2662,30 @@
           gsap.to("#p-tri", { rotation: 20, yPercent: 0.8, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
         }
 
+        // 인트로 동안 스크롤 완전히 잠금 (아이폰은 body overflow만으로는 손가락 스크롤이 안 막힘)
+        const blockScroll = (e) => e.preventDefault();
+        function lockScroll() {
+          document.documentElement.style.overflow = "hidden";
+          document.body.style.overflow = "hidden";
+          window.addEventListener("touchmove", blockScroll, { passive: false });
+          window.addEventListener("wheel", blockScroll, { passive: false });
+        }
+        // 인트로가 끝나면 무조건 맨 위(첫 화면)에서 시작
+        function unlockScroll() {
+          window.removeEventListener("touchmove", blockScroll);
+          window.removeEventListener("wheel", blockScroll);
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          document.documentElement.style.overflow = "";
+          document.body.style.overflow = "";
+        }
+
         function heroIn(tl, at) {
           tl.to("#navbar", { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, at)
             .fromTo(".hero-tagline", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, at + 0.1)
             .fromTo(".hero-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, at + 0.25)
             .fromTo(".hero-ctas", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, at + 0.4)
             .to(".hero-scroll", { opacity: 1, duration: 1 }, at + 0.9)
-            .add(() => { document.body.style.overflow = ""; }, at + 0.4);
+            .add(unlockScroll, at + 0.4);
         }
 
         // 같은 창(탭)에서 이미 오프닝을 봤으면 새로고침·뒤로 가기 때 다시 틀지 않음
@@ -2685,7 +2704,7 @@
         }
         try { sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
 
-        document.body.style.overflow = "hidden";
+        lockScroll();
         window.scrollTo(0, 0);
         gsap.set("#navbar", { opacity: 0, y: -12 });
         gsap.set(heroBits, { opacity: 0 });
@@ -2792,7 +2811,7 @@
           if (fly.isConnected) settleLogo();
           startStills();
           startIdle();
-          document.body.style.overflow = "";
+          unlockScroll();
         }
       });
     </script>

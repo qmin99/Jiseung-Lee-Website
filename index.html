@@ -302,6 +302,19 @@
       }
       /* 높이가 낮은 가로 화면(폰 가로 등): 첫 화면 내용을 메뉴 바 아래부터 시작 */
       @media (min-width: 768px) and (max-height: 600px) { #hero { place-items: start center; } .hero-content { margin-top: 0; padding-top: 100px; } }
+      /* 폰 가로처럼 아주 낮은 화면: 신청 버튼까지 한 화면에 들어오게 줄임 */
+      @media (min-width: 768px) and (max-height: 500px) {
+        #navbar { padding-top: 10px !important; padding-bottom: 10px !important; }
+        #hero { min-height: 0; }
+        .hero-content { padding-top: 74px; }
+        .hero-tagline, .hero-scroll, .rv-cap { display: none; }
+        #logo-slot { width: min(62vw, calc((100svh - 250px) * 1116 / 680)); }
+        #hero.rw-on #reel-web { width: min(62vw, calc((100svh - 250px) * 16 / 9)); margin-bottom: 0; }
+        .hero-sub { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+        .hero-ctas { margin-top: 10px; gap: 8px; }
+        .hero-next { padding-top: 6px; padding-bottom: 6px; }
+        .hero-btns a { padding-top: 10px !important; padding-bottom: 10px !important; }
+      }
       /* 폰: 첫 화면 바로 다음 섹션 */
       #talk { display: none; }
       @media (max-width: 767px) {
@@ -853,7 +866,7 @@
         <h1 id="logo-slot"><span class="sr-only">하이컨셉픽쳐스 High Concept Pictures</span></h1>
         <div id="reel-web" class="rv" aria-label="이지승 감독 영상">
           <span class="rv-ln" aria-hidden="true"></span>
-          <div class="rv-box"><canvas class="rv-bg" width="64" height="36" aria-hidden="true"></canvas><video playsinline loop preload="none" poster="media/hcp-reel-06.jpg" data-src="media/hcp-reel-06.mp4" aria-label="이지승 감독: 수강생에게 가장 자주 하는 말은?"></video><button class="rv-pp" type="button" aria-label="일시정지"><i aria-hidden="true"><svg class="ic-pause" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><rect x="2" y="1" width="4.5" height="18" rx="1"/><rect x="11.5" y="1" width="4.5" height="18" rx="1"/></svg><svg class="ic-play" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><path d="M2 1.5v17l15-8.5z"/></svg></i></button></div>
+          <div class="rv-box"><canvas class="rv-bg" width="64" height="36" aria-hidden="true"></canvas><video playsinline loop preload="none" poster="media/hcp-workshop-intro.jpg" data-src="media/hcp-workshop-intro.mp4" aria-label="하이컨셉픽쳐스 워크샵을 소개합니다: 이지승 감독"></video><button class="rv-pp" type="button" aria-label="일시정지"><i aria-hidden="true"><svg class="ic-pause" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><rect x="2" y="1" width="4.5" height="18" rx="1"/><rect x="11.5" y="1" width="4.5" height="18" rx="1"/></svg><svg class="ic-play" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><path d="M2 1.5v17l15-8.5z"/></svg></i></button></div>
           <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bR"></span>
           <button class="rv-snd" type="button" aria-label="소리 끄기" aria-pressed="false"><svg class="ic-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="ic-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
           <span class="rv-cap" aria-hidden="true">Director's Talk <span>이지승 감독</span></span>
@@ -883,7 +896,7 @@
       <span class="tk-k">Director's Talk</span>
       <div class="rv">
         <span class="rv-ln" aria-hidden="true"></span>
-        <div class="rv-box"><video playsinline loop preload="none" poster="media/hcp-reel-06.jpg" data-src="media/hcp-reel-06.mp4" aria-label="이지승 감독: 수강생에게 가장 자주 하는 말은?"></video><button class="rv-pp" type="button" aria-label="일시정지"><i aria-hidden="true"><svg class="ic-pause" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><rect x="2" y="1" width="4.5" height="18" rx="1"/><rect x="11.5" y="1" width="4.5" height="18" rx="1"/></svg><svg class="ic-play" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><path d="M2 1.5v17l15-8.5z"/></svg></i></button></div>
+        <div class="rv-box"><video playsinline loop preload="none" poster="media/hcp-workshop-intro.jpg" data-src="media/hcp-workshop-intro.mp4" aria-label="하이컨셉픽쳐스 워크샵을 소개합니다: 이지승 감독"></video><button class="rv-pp" type="button" aria-label="일시정지"><i aria-hidden="true"><svg class="ic-pause" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><rect x="2" y="1" width="4.5" height="18" rx="1"/><rect x="11.5" y="1" width="4.5" height="18" rx="1"/></svg><svg class="ic-play" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><path d="M2 1.5v17l15-8.5z"/></svg></i></button></div>
         <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bR"></span>
         <button class="rv-snd" type="button" aria-label="소리 끄기" aria-pressed="false"><svg class="ic-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="ic-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
       </div>
@@ -2683,7 +2696,9 @@
           tl.to("#navbar", { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, at)
             .fromTo(".hero-tagline", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, at + 0.1)
             .fromTo(".hero-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, at + 0.25)
-            .fromTo(".hero-ctas", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, at + 0.4)
+            // 버튼 묶음 자체엔 투명도만 (transform이 남으면 그 안의 SNS 버튼이 오른쪽 끝이 아니라 버튼 묶음 기준으로 붙음)
+            .fromTo(".hero-ctas", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, at + 0.4)
+            .fromTo(".hero-next, .hero-btns", { y: 12 }, { y: 0, duration: 0.9, ease: "power2.out", clearProps: "transform" }, at + 0.4)
             .to(".hero-scroll", { opacity: 1, duration: 1 }, at + 0.9)
             .add(unlockScroll, at + 0.4);
         }
@@ -2820,7 +2835,7 @@
       (function () {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const isWeb = () => window.matchMedia("(min-width: 768px)").matches;
-        const track = (name) => window.gtag && gtag("event", name, { video: "reel-06" });
+        const track = (name) => window.gtag && gtag("event", name, { video: "workshop-intro" });
         let userMute = null; // 방문자가 직접 소리를 켜거나 끄면 그 선택을 따름
         const players = [];
 
@@ -2916,7 +2931,7 @@
           if (reduce || !g || !box || window.scrollY > 40) {
             hero.classList.add("rw-on"); reelWeb.classList.add("is-open"); box && box.remove(); web.start(); return;
           }
-          hero.classList.add("rw-on"); const T = reelWeb.getBoundingClientRect(); hero.classList.remove("rw-on");
+          hero.classList.add("rw-on"); const T = reelWeb.getBoundingClientRect(), MB = parseFloat(getComputedStyle(reelWeb).marginBottom) || 0; hero.classList.remove("rw-on");
           const s0 = slot.getBoundingClientRect(), b0 = box.getBoundingClientRect();
           // 로고를 화면 위에 띄워서 (자리가 접혀도 잘리지 않게) 발사
           g.killTweensOf("#p-rocket, #p-flame, #p-planet, #p-x, #p-o, #p-tri");
@@ -2954,7 +2969,7 @@
           navFlash(1.75);
           tl
             // 3. 영상 자리가 로고 크기에서 영상 크기로 부드럽게 넓어지고, 그 사이 금색 선이 그어졌다가 화면이 열림
-            .to(reelWeb, { width: T.width, height: T.height, marginBottom: 26, duration: 1.5, ease: "power2.inOut" }, 1.0)
+            .to(reelWeb, { width: T.width, height: T.height, marginBottom: MB, duration: 1.5, ease: "power2.inOut" }, 1.0)
             .to(ln, { scaleX: 1, duration: 0.9, ease: "power2.out" }, 1.25)
             .add(() => web.start(), 1.6)
             .fromTo(rvb, { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power2.inOut" }, 1.6)

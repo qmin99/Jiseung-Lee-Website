@@ -294,23 +294,35 @@
       #reel-web { display: none; }
       @media (min-width: 768px) {
         #reel-web { display: block; flex: none; width: 0; height: 0; }
+        /* 첫 화면은 메뉴 바 아래부터 화면 끝까지를 씀. 영상이 남는 높이를 다 가져가고,
+           화면이 낮아지면 영상 대신 문구·버튼·여백이 먼저 줄어듦 (--rw-text: 문구·버튼 높이, 스크립트가 잼) */
+        #hero { --hp-t: 88px; --hp-b: 76px; --rw-gap: 16px; --rw-mb: 26px; min-height: 0; padding: var(--hp-t) 0 var(--hp-b); }
+        .hero-content { margin-top: 0; }
+        #logo-slot { width: min(74vw, 520px, calc((100svh - var(--hp-t) - var(--hp-b) - 2 * var(--rw-gap) - var(--rw-text, 260px)) * 1116 / 680)); }
+        .hero-tagline { margin-top: clamp(12px, 3.4vh, 40px); font-size: clamp(18px, min(2.7vw, 3.7vh), 34px); }
+        .hero-sub { margin-top: clamp(8px, 1.9vh, 20px); font-size: clamp(15px, min(1.55vw, 2.45vh), 22px); }
+        .hero-ctas { margin-top: clamp(14px, 3.6vh, 42px); gap: clamp(8px, 1.5vh, 16px); }
         #hero.rw-on #logo-slot { height: 0; aspect-ratio: auto; overflow: hidden; }
-        #hero.rw-on #reel-web { width: max(340px, min(62vw, 820px, calc((100svh - var(--rw-rest, 470px)) * 16 / 9))); height: auto; aspect-ratio: 16 / 9; margin-bottom: 26px; }
+        #hero.rw-on #reel-web { width: max(300px, min(62vw, 820px, calc((100svh - var(--hp-t) - var(--hp-b) - 2 * var(--rw-gap) - var(--rw-text, 260px) - var(--rw-mb)) * 16 / 9))); height: auto; aspect-ratio: 16 / 9; margin-bottom: var(--rw-mb); }
         #reel-web .rv-box { border: 1px solid rgba(197, 160, 89, .35); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
         #reel-web .rv-bg { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(26px) brightness(.38) saturate(.85); }
         #reel-web video { width: auto; aspect-ratio: 9 / 16; margin: 0 auto; box-shadow: 0 0 50px rgba(0, 0, 0, .8); }
       }
-      /* 높이가 낮은 가로 화면(폰 가로 등): 첫 화면 내용을 메뉴 바 아래부터 시작 */
-      @media (min-width: 768px) and (max-height: 600px) { #hero { place-items: start center; } .hero-content { margin-top: 0; padding-top: 100px; } }
-      /* 폰 가로처럼 아주 낮은 화면: 신청 버튼까지 한 화면에 들어오게 줄임 */
+      /* 높이가 낮은 가로 화면(노트북 창, 아이패드 가로 등): 메뉴 바를 얇게, SCROLL 표시는 빼고,
+         개강 안내와 버튼을 한 줄로 놓아 그만큼 영상을 키움 */
+      @media (min-width: 768px) and (max-height: 820px) {
+        #navbar { padding-top: 16px !important; padding-bottom: 16px !important; }
+        #hero { --hp-t: 72px; --hp-b: 18px; --rw-gap: 10px; }
+        .hero-scroll { display: none; }
+        .hero-sub { line-height: 1.5; }
+        .hero-ctas { flex-direction: row; align-items: stretch; justify-content: center; gap: 12px; }
+      }
+      /* 폰 가로처럼 아주 낮은 화면: 큰 문구와 영상 설명 줄은 빼고 나머지를 더 줄임 */
       @media (min-width: 768px) and (max-height: 500px) {
         #navbar { padding-top: 10px !important; padding-bottom: 10px !important; }
-        #hero { min-height: 0; }
-        .hero-content { padding-top: 74px; }
-        .hero-tagline, .hero-scroll, .rv-cap { display: none; }
-        #logo-slot { width: min(62vw, calc((100svh - 250px) * 1116 / 680)); }
-        #hero.rw-on #reel-web { width: min(62vw, calc((100svh - 250px) * 16 / 9)); margin-bottom: 0; }
-        .hero-sub { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+        #hero { --hp-t: 60px; --hp-b: 10px; --rw-gap: 6px; --rw-mb: 0px; }
+        .hero-tagline, .rv-cap { display: none; }
+        .hero-sub { margin-top: 10px; font-size: 15px; }
         .hero-ctas { margin-top: 10px; gap: 8px; }
         .hero-next { padding-top: 6px; padding-bottom: 6px; }
         .hero-btns a { padding-top: 10px !important; padding-bottom: 10px !important; }
@@ -455,6 +467,53 @@
       .faq summary:hover, .faq details[open] summary { color: #c5a059; }
       .faq summary:focus-visible { outline: 2px solid #c5a059; outline-offset: 2px; }
       .faq details p { padding: 0 2px 22px; font-family: "Noto Sans KR", sans-serif; font-size: 15px; line-height: 1.85; color: #c4c4c4; max-width: 46rem; }
+
+      /* 수료생 작품 · 수강생 후기 */
+      .gw-sub { font-family: "Noto Sans KR", sans-serif; font-size: 15px; font-weight: 300; line-height: 1.85; letter-spacing: -0.015em; color: #b0b0b0; max-width: 46rem; word-break: keep-all; margin: 0 0 30px; }
+      .gw-sub b { font-weight: 500; color: #e2cda0; }
+
+      .gw-films { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+      .gw-f { display: block; }
+      .gw-img { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; background: #0c0c0c; border: 1px solid rgba(255, 255, 255, 0.07); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+      .gw-img img { width: 100%; height: 100%; object-fit: contain; display: block; filter: saturate(0.98) contrast(1.02); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s; }
+      .gw-f:hover .gw-img img { transform: scale(1.03); filter: saturate(1.04) contrast(1.03); }
+      .gw-img::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+      .gw-t { margin: 13px 0 0; font-family: "Noto Sans KR", sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.32; color: #fff; word-break: keep-all; }
+      .gw-fest { margin: 7px 0 0; font-family: "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 300; line-height: 1.55; letter-spacing: -0.01em; color: #8a8a8a; word-break: keep-all; }
+
+      .gw-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .gw-list > .gw-r:first-child { grid-column: 1 / -1; padding: 30px 32px 26px; }
+      .gw-list > .gw-r:first-child .gw-q { font-size: 20px; letter-spacing: -0.035em; }
+      .gw-list > .gw-r:first-child::before { top: 30px; height: 26px; }
+      .gw-r { position: relative; display: flex; flex-direction: column; padding: 26px 28px 24px; border-radius: 4px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.014)); border: 1px solid rgba(255, 255, 255, 0.07); transition: border-color 0.35s; }
+      .gw-r:hover { border-color: rgba(197, 160, 89, 0.3); }
+      .gw-r::before { content: ""; position: absolute; left: 0; top: 26px; width: 2px; height: 22px; background: linear-gradient(180deg, #c5a059, rgba(197, 160, 89, 0)); border-radius: 2px; }
+      .gw-q { margin: 0; font-family: "Noto Sans KR", sans-serif; font-size: 16.5px; font-weight: 500; line-height: 1.62; letter-spacing: -0.028em; color: #f6f6f6; word-break: keep-all; }
+      .gw-rr { margin: 11px 0 0; font-family: "Noto Sans KR", sans-serif; font-size: 13.5px; font-weight: 300; line-height: 1.85; letter-spacing: -0.015em; color: #9b9b9b; word-break: keep-all; }
+      .gw-rr + .gw-rr { margin-top: 6px; }
+      .gw-by { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: auto 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .gw-q + .gw-by { margin-top: 17px; }
+      .gw-no { font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 0.2em; color: rgba(197, 160, 89, 0.8); }
+      .gw-nm { font-family: "Noto Sans KR", sans-serif; font-size: 14px; font-weight: 500; letter-spacing: -0.02em; color: #e8e8e8; }
+      .gw-nm i { font-style: normal; font-weight: 300; color: #616161; }
+      .gw-c { font-family: "Noto Sans KR", sans-serif; font-size: 12px; font-weight: 300; letter-spacing: -0.01em; color: #828282; }
+      .gw-c::before { content: "\00B7"; margin-right: 9px; color: #4a4a4a; }
+
+      @media (max-width: 900px) {
+        .gw-films { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      }
+      @media (max-width: 640px) {
+        .gw-sub { font-size: 14px; margin-bottom: 24px; }
+        .gw-films { gap: 14px 13px; }
+        .gw-t { font-size: 14.5px; margin-top: 10px; }
+        .gw-fest { font-size: 11px; margin-top: 5px; }
+        .gw-list { grid-template-columns: 1fr; gap: 12px; }
+        .gw-r, .gw-list > .gw-r:first-child { padding: 20px 19px 19px; }
+        .gw-r::before, .gw-list > .gw-r:first-child::before { top: 20px; height: 19px; }
+        .gw-q, .gw-list > .gw-r:first-child .gw-q { font-size: 16px; line-height: 1.6; }
+        .gw-rr { font-size: 13px; }
+        .gw-by { padding-top: 13px; gap: 8px; }
+      }
 
       /* 휴대폰 하단 고정 신청 바: 첫 화면·워크샵·문의·푸터가 보일 때는 숨김 */
       #sticky-apply { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; background: rgba(14, 14, 14, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(197, 160, 89, 0.45); border-radius: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); transform: translateY(160%); transition: transform 0.35s ease; font-family: "Noto Sans KR", sans-serif; }
@@ -857,6 +916,7 @@
         <a href="#awards" class="text-brand-light/80 hover:text-brand-gold">수상</a>
         <a href="#media" class="text-brand-light/80 hover:text-brand-gold">미디어</a>
         <a href="#academy" class="text-brand-light/80 hover:text-brand-gold">워크샵</a>
+        <a href="#graduates" class="text-brand-light/80 hover:text-brand-gold">수료생 작품 · 후기</a>
         <a href="#contact" class="text-brand-light/80 hover:text-brand-gold">문의</a>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer" class="text-brand-gold">워크샵 신청 →</a>
       </div>
@@ -1083,6 +1143,7 @@
             <div class="nc-actions">
               <a class="nc-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer">수강 신청 <span class="nc-arrow" aria-hidden="true"></span></a>
               <a class="nc-link" href="#academy">과정 보기</a>
+              <a class="nc-link" href="#graduates">수료생 작품</a>
             </div>
           </div>
         </div>
@@ -2308,12 +2369,16 @@
           </div>
           <dl class="flex-1 grid sm:grid-cols-2 gap-x-10 gap-y-2 font-sans">
             <div><dt class="text-[13px] text-brand-muted">개강</dt><dd class="text-[17px] text-white">2027년 1월 첫째 주</dd></div>
-            <div><dt class="text-[13px] text-brand-muted">등록 기간</dt><dd class="text-[17px] text-white">2026년 12월 21일 ~ 31일</dd></div>
+            <div><dt class="text-[13px] text-brand-muted">등록 기간</dt><dd class="text-[17px] text-white whitespace-nowrap">2026년 12월 21일 ~ 31일</dd></div>
           </dl>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-brand-gold text-brand-black font-sans text-[14px] font-medium tracking-[0.08em] px-7 py-3.5 rounded-[2px] hover:bg-[#d6b574] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] transition-colors shrink-0">
             수강 신청하기
             <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg>
+          </a>
+          <a href="#graduates"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 text-white/85 font-sans text-[13.5px] tracking-[0.06em] px-6 py-3.5 rounded-[2px] hover:border-brand-gold/70 hover:text-brand-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors shrink-0">
+            수료생 작품
           </a>
         </div>
 
@@ -2457,6 +2522,77 @@
           </ul>
         </div>
 
+        <!-- 수료생 작품 -->
+        <div class="mt-24 fade-up" id="graduates">
+          <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">GRADUATE FILMS</h3>
+          <p class="font-serif text-[22px] md:text-[26px] font-light text-white/95 mb-5">수료생 작품</p>
+          <p class="gw-sub">2026년 한 해, 수료생 작품 <b>네 편이 영화제에 초청</b>되고 <b>두 편이 수상</b>했습니다.</p>
+
+          <div class="gw-films">
+            <div class="gw-f">
+              <div class="gw-img"><img src="works/nugo.webp" alt="너는 거기 없었다 포스터" loading="lazy" width="900" height="1200" /></div>
+              <p class="gw-t">너는 거기 없었다</p>
+              <p class="gw-fest">제1회 국제영성영화제 경쟁 부문</p>
+            </div>
+            <div class="gw-f">
+              <div class="gw-img"><img src="works/onep.webp" alt="1퍼센트 포스터" loading="lazy" width="960" height="1200" /></div>
+              <p class="gw-t">1퍼센트</p>
+              <p class="gw-fest">제9회 울산단편영화제 AI 경쟁 부문</p>
+            </div>
+            <div class="gw-f">
+              <div class="gw-img"><img src="works/mijin.webp" alt="미진, 그리고 죄 포스터" loading="lazy" width="900" height="1200" /></div>
+              <p class="gw-t">미진, 그리고 죄</p>
+              <p class="gw-fest">제16회 서울국제프라이드영화제 상영작</p>
+            </div>
+            <div class="gw-f">
+              <div class="gw-img"><img src="works/secret.webp" alt="1000원의 비밀 포스터" loading="lazy" width="960" height="1200" /></div>
+              <p class="gw-t">1000원의 비밀</p>
+              <p class="gw-fest">제1회 국제필름어워즈 촬영상</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 수강생 후기 -->
+        <div class="mt-24 fade-up" id="reviews">
+          <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">REVIEWS</h3>
+          <p class="font-serif text-[22px] md:text-[26px] font-light text-white/95 mb-5">수강생 후기</p>
+          <p class="gw-sub">수료생 다섯 분이 보내 주신 글입니다. 문장은 고치지 않았습니다.</p>
+
+          <div class="gw-list">
+            <div class="gw-r">
+              <p class="gw-q">영화의 영자도 모르던 사람이었습니다.</p>
+              <p class="gw-rr">두 편의 영화를 완성하고 영화제에 초청되어 GV까지 참여했습니다.</p>
+              <p class="gw-rr">내가 가지고 있던 시선이 얼마나 부족했는지 그것을 알게 해준 소중한 시간이었습니다!!!</p>
+              <div class="gw-by"><span class="gw-no">01</span><span class="gw-nm">한<i>*</i>훈</span><span class="gw-c">감독과정 입문반 · 고급반</span></div>
+            </div>
+
+            <div class="gw-r">
+              <p class="gw-q">첫 수업부터 질문을 쏟아내십니다. 왜 이 아이템을 선택했느냐, 왜 이걸 영화로 만들고 싶어하느냐, 이 영화가 너에게 어떤 가치가 있느냐. 머리가 질근질근했어요.</p>
+              <p class="gw-rr">살면서 이렇게 고민이 많았던 적은 없었던 것 같아요. 영화를 대하는 태도인식이 완전이 달라졌어요</p>
+              <p class="gw-rr">영화감독이 중요한게 아니라 삶을 배운 거 같아요. 감사합니다 ㅠㅠ</p>
+              <div class="gw-by"><span class="gw-no">02</span><span class="gw-nm">이<i>*</i>훈</span><span class="gw-c">감독과정 입문반</span></div>
+            </div>
+
+            <div class="gw-r">
+              <p class="gw-q">거의 1대1 과외를 받는 느낌</p>
+              <p class="gw-rr">영화를 진지하게 만들고 싶은 분들, 그리고 자신의 작품을 한 단계 더 발전시키고 싶은 분들이라면 정말 강력하게 추천드리고 싶은 수업이에요!!!</p>
+              <div class="gw-by"><span class="gw-no">03</span><span class="gw-nm">장<i>*</i>연</span><span class="gw-c">감독과정 입문반 · 고급반</span></div>
+            </div>
+
+            <div class="gw-r">
+              <p class="gw-q">전주에서 서울까지 왕복 5시간이 넘는 거리지만, 매번 설레는 마음으로 다니고 있습니다.</p>
+              <p class="gw-rr">시나리오는 써왔지만, 연출은 처음이었습니다. 글로 쓸 때와 화면으로 만들 때가 얼마나 다른지 몸으로 배운 시간이었어요.</p>
+              <div class="gw-by"><span class="gw-no">04</span><span class="gw-nm">이<i>*</i>늘</span><span class="gw-c">감독과정 입문반 · 고급반 · 전주에서 통학</span></div>
+            </div>
+
+            <div class="gw-r">
+              <p class="gw-q">저에게 지승 감독님은 단순히 영화를 가르쳐 주신 분이 아니라, 새로운 세상을 경험하게 해주신 분입니다.</p>
+              <p class="gw-rr">영화를 통해 사람을 이해하고, 세상을 바라보고, 삶에 대해 고민하게 되었습니다.</p>
+              <div class="gw-by"><span class="gw-no">05</span><span class="gw-nm">박<i>*</i>원</span><span class="gw-c">감독과정 입문반 · 고급반</span></div>
+            </div>
+          </div>
+        </div>
+
         <!-- 자주 묻는 질문 -->
         <div class="mt-24 fade-up" id="faq">
           <h3 class="font-cinzel text-[12px] tracking-[0.24em] text-brand-gold/80 mb-6">FAQ</h3>
@@ -2514,6 +2650,10 @@
                 class="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-brand-gold text-brand-black font-sans text-[14px] font-medium tracking-[0.1em] px-7 py-3.5 rounded-[2px] hover:bg-[#d4b273] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] transition-colors">
                 수강 신청하기
                 <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg>
+              </a>
+              <a href="#graduates"
+                class="inline-flex items-center justify-center gap-3 border border-white/25 text-white/85 font-sans text-[14px] tracking-[0.06em] px-7 py-3.5 rounded-[2px] hover:border-brand-gold/70 hover:text-brand-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors">
+                수료생 작품 · 후기
               </a>
               <a href="https://www.instagram.com/highconceptworkshop/" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-3 border border-brand-gold/60 text-brand-gold font-sans text-[14px] tracking-[0.06em] px-7 py-3.5 rounded-[2px] hover:bg-brand-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold transition-colors">
@@ -3000,6 +3140,20 @@
           if (isWeb()) load(web.v); // 오프닝이 도는 동안 미리 받아 둠
         }
 
+        // 영상 크기: 문구·버튼이 차지하는 높이를 재서 CSS에 넘김 → 남는 높이를 영상이 다 씀 (창 크기가 바뀌면 다시 잼)
+        function fitText() {
+          const hero = document.getElementById("hero"), hc = hero && hero.querySelector(".hero-content"), slot = document.getElementById("logo-slot");
+          if (!hc || !slot || !reelWeb || !isWeb()) return;
+          const cs = getComputedStyle(hc);
+          const media = slot.offsetHeight + reelWeb.offsetHeight + (parseFloat(getComputedStyle(reelWeb).marginBottom) || 0);
+          const text = hc.offsetHeight - media - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+          hero.style.setProperty("--rw-text", Math.ceil(text) + "px");
+        }
+        fitText();
+        document.fonts && document.fonts.ready.then(fitText);
+        let fitRaf = 0;
+        window.addEventListener("resize", () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitText); });
+
         let swapped = false;
         function afterLogo() {
           if (!web || swapped || !isWeb()) return;
@@ -3009,10 +3163,7 @@
         function launch() {
           if (swapped || !isWeb()) return; swapped = true;
           const hero = document.getElementById("hero"), slot = document.getElementById("logo-slot"), box = document.getElementById("logo-box");
-          const hc = hero.querySelector(".hero-content"), nav = document.getElementById("navbar");
-          // 프레임 크기: 남은 문구·버튼과 메뉴 바를 빼고 남는 높이에 맞춤
-          const rest = hc.getBoundingClientRect().height - slot.getBoundingClientRect().height + nav.getBoundingClientRect().height + 120;
-          hero.style.setProperty("--rw-rest", Math.round(rest) + "px");
+          fitText();
           const g = window.gsap;
           if (reduce || !g || !box || window.scrollY > 40) {
             hero.classList.add("rw-on"); reelWeb.classList.add("is-open"); box && box.remove(); web.start(); return;

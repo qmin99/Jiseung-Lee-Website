@@ -296,7 +296,8 @@
         #reel-web { display: block; flex: none; width: 0; height: 0; }
         /* 첫 화면은 메뉴 바 아래부터 화면 끝까지를 씀. 영상이 남는 높이를 다 가져가고,
            화면이 낮아지면 영상 대신 문구·버튼·여백이 먼저 줄어듦 (--rw-text: 문구·버튼 높이, 스크립트가 잼) */
-        #hero { --hp-t: 88px; --hp-b: 92px; --rw-gap: 16px; --rw-mb: 26px; min-height: 0; padding: var(--hp-t) 0 var(--hp-b); }
+        #hero { --hp-t: 88px; --hp-b: 80px; --rw-gap: 12px; --rw-mb: 26px; min-height: 0; padding: var(--hp-t) 0 var(--hp-b); }
+        .hero-scroll { bottom: 22px; } .hero-scroll span { height: 28px; }
         .hero-content { margin-top: 0; }
         #logo-slot { width: min(74vw, 520px, calc((100svh - var(--hp-t) - var(--hp-b) - 2 * var(--rw-gap) - var(--rw-text, 260px)) * 1116 / 680)); }
         .hero-tagline { margin-top: clamp(12px, 3.4vh, 40px); font-size: clamp(18px, min(2.7vw, 3.7vh), 34px); }

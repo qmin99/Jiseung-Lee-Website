@@ -76,7 +76,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-10-1016b9/">경기도, 다양성영화전용관 4개관 개관</a><span class="pr-adj-d">2013.04.10</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-10-5e779e/">‘지슬’ ‘공정사회’ 등 다양성영화, 경기도에 오면 매일 볼 수 있다</a><span class="pr-adj-d">2013.04.10</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-10-a5185f/">사회고발 영화 &#x27;노리개&#x27; &#x27;공정사회&#x27;.. 제2의 &#x27;도가니&#x27; 될까</a><span class="pr-adj-d">2013.04.10</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -101,7 +101,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

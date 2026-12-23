@@ -73,7 +73,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2012-11-02-b56ded/">‘공정사회’, 美 네바다 필름 페스티벌서 수상..韓영화 최초</a><span class="pr-adj-d">2012.11.02</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2012-11-02-7320f2/">마동석 10살 연하 일반인여친과 5년 열애 “결혼은 50세 넘어..”</a><span class="pr-adj-d">2012.11.02</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2012-11-02-880c8d/">장영남 &#x27;공정사회&#x27;, 美 네바다 필름페스티벌서 수상</a><span class="pr-adj-d">2012.11.02</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -97,7 +97,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

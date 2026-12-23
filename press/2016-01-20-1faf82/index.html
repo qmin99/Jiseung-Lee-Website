@@ -72,8 +72,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-01-20-a6359f/">배성우, ‘더 킹’ 주연 캐스팅 확정…조인성-정우성과 호흡</a><span class="pr-adj-d">2016.01.20</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-01-21-830f2f/">[무비리포트] &#x27;응팔&#x27; 뜨거운 안녕…쌍문동 아이들 친정 충무로로</a><span class="pr-adj-d">2016.01.21</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-01-20-5e4877/">‘섬’ 이지승 감독 “염전노예役? 배성우만 떠올랐다”(일문일답)</a><span class="pr-adj-d">2016.01.20</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-01-25-8910d2/">‘섬’ 염전노예 지킴이 박효주 월담에 몸싸움..연기투혼</a><span class="pr-adj-d">2016.01.25</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -97,7 +97,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

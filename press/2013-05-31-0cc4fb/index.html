@@ -73,8 +73,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-05-31-8039c6/">이범수 &quot;공익영화 감독 데뷔 조심스럽다&quot; 소감</a><span class="pr-adj-d">2013.05.31</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-05-31-534c8d/">이범수, 감독 데뷔…금연 캠페인 단편영화 연출</a><span class="pr-adj-d">2013.05.31</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-05-31-e1ef6f/">&#x27;금연의 날&#x27; 이지승 감독 &quot;자타공인 애연가, 금연캠페인 참여 이유는&quot;</a><span class="pr-adj-d">2013.05.31</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-06-03-387794/">&#x27;공정사회&#x27; 이지승 감독, 父 이어 모스크바국제영화제 초청</a><span class="pr-adj-d">2013.06.03</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -98,7 +98,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

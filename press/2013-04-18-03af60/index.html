@@ -74,7 +74,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-18-06a9ea/">피판 NAFF &#x27;잇 프로젝트&#x27; 장르영화 발굴·제작 지원</a><span class="pr-adj-d">2013.04.18</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-18-d3e5cd/">영화 ‘공정사회’, 가수 소향 ‘널 사랑하는 걸’ 뮤비 공개</a><span class="pr-adj-d">2013.04.18</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-19-ef06b3/">&#x27;공정사회&#x27; 장영남, 팔보호대 하나로 액션 투혼 화제</a><span class="pr-adj-d">2013.04.19</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -99,7 +99,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

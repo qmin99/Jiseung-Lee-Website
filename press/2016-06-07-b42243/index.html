@@ -60,7 +60,6 @@
         <div class="pr-v-body">
           <p class="pr-p">‘섬. 사라진 사람들’은 염전 노예 사건 관련자가 전원 사망했다는 충격적인 소식과 함께 유일한 생존자이자 목격자인 공정뉴스TV 이혜리 기자가 혼수상태에 빠지고 사건 현장을 모두 담은 취재용 카메라 역시 종적을 알 수 없이 사라져 미궁 속에 빠진 사건의 실체를 파헤친다는 내용의 사건 목격 스릴러다.</p>
           <p class="pr-p">실제 ‘염전노예사건’를 모티브로 촬영에 ‘메이킹 영상 기법’을 접목, 한국영화에서는 쉽게 찾아볼 수 없는 긴장감 넘치는 독특한 스릴러 장르를 탄생시켰다.</p>
-          <p class="pr-p">온라인 이슈팀 @mkculture.com</p>
           <div class="pr-src">
             <a class="pr-origin" href="https://star.mbn.co.kr/all/7374914" target="_blank" rel="noopener noreferrer" data-outlet="MBN">MBN에서 기사 원문 보기<svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg><span class="sr-only">(새 창에서 열림)</span></a>
             <p class="pr-v-note">출처: MBN 이혜리 기자 2016.06.07. 이 기사의 저작권은 MBN에 있습니다.</p>
@@ -69,7 +68,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-06-06-b787eb/">&#x27;신안 염전노예 사건&#x27; 모티브 영화 재조명</a><span class="pr-adj-d">2016.06.06</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-07-05-143aa9/">[단독] 마동석-김영광의 브로맨스...영화 &#x27;원더풀 라이프&#x27; 출연</a><span class="pr-adj-d">2016.07.05</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-08-05-72b915/">노예노동자들, 지금도 세계 곳곳에서 눈물 흘리고 있다</a><span class="pr-adj-d">2016.08.05</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -93,7 +92,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

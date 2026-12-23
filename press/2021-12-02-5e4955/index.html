@@ -95,7 +95,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-12-02-8e29cb/">[무비가이드] &#x27;몬스타엑스: 더 드리밍&#x27;, 스크린으로 만나보는 몬스타엑스 6년의 여정</a><span class="pr-adj-d">2021.12.02</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-12-02-6453ba/">&#x27;여타짜&#x27; 정혜인 &quot;흥행작 &#x27;타짜&#x27;와 비교? 부담감 없다…여자들 도박극&quot; [인터뷰③]</a><span class="pr-adj-d">2021.12.02</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2021-12-02-4ee793/">[인터뷰①] &#x27;여타짜&#x27; 이채영 &quot;영화·연기 완성도 7.5점…감정 아쉬워&quot;</a><span class="pr-adj-d">2021.12.02</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -120,7 +120,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

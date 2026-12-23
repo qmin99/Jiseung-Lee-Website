@@ -71,7 +71,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2009-10-14-c8ccce/">윤제균 감독 차기작 ‘템플스테이’..또 CG 많아</a><span class="pr-adj-d">2009.10.14</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2009-10-19-1cfbae/">[2009PIFF] ‘2009년 화제의 중심에 선 영화인들’ ,봉준호,민규동,이지승,김정</a><span class="pr-adj-d">2009.10.19</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2010-01-18-9e8c2b/">[강병진의 영화 판.판.판] 별일 있을줄 알았더니</a><span class="pr-adj-d">2010.01.18</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -95,7 +95,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

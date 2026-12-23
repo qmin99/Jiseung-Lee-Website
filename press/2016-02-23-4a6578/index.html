@@ -85,8 +85,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-23-81485d/">‘파워타임’ 이현욱, 류준열과 의외의 친분… “잘돼서 자랑스러워”</a><span class="pr-adj-d">2016.02.23</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-23-487f8c/">박효주 &quot;독신주의자 남편에 내가 프러포즈, 놀랐다더라…&quot;(파워타임)</a><span class="pr-adj-d">2016.02.23</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-23-0cdb0e/">‘섬. 사라진 사람들’ 류준열·배유람·이현욱, 충무로의 젊은피 총출동</a><span class="pr-adj-d">2016.02.23</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-23-3b8082/">박효주 “섬에서 20일간 촬영, 편의점 없어 힘들어”(파워타임)</a><span class="pr-adj-d">2016.02.23</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -110,7 +110,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

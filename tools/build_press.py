@@ -181,7 +181,7 @@ td.pr-c-src { color: var(--ink2); }
   .pr-r-m { display: flex; gap: 0; margin-top: 8px; font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
   .pr-r-m span + span { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--line2); }
   .pr-pager { margin-top: 40px; gap: 2px; }
-  .pr-pager button { min-width: 34px; height: 34px; font-size: 14px; }
+  .pr-pager button { min-width: 32px; height: 34px; padding: 0 4px; font-size: 14px; }
   .pr-view { padding-top: 40px; padding-bottom: 100px; }
   .pr-v-head { padding-bottom: 22px; }
   .pr-v-title { font-size: 23px; line-height: 1.5; }
@@ -201,6 +201,9 @@ td.pr-c-src { color: var(--ink2); }
   .pr-adj-none { padding-left: 2px; font-size: 14px; }
   .pr-back { margin-top: 48px; }
   .pr-back a { min-width: 180px; height: 52px; font-size: 15px; }
+}
+@media (max-width: 359px) {
+  .pr-pager button[aria-label="처음 페이지"], .pr-pager button[aria-label="마지막 페이지"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 """
@@ -299,7 +302,7 @@ COMMON_JS = r"""
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();
@@ -364,6 +367,7 @@ LIST_JS = r"""
         var tabs = [].slice.call(document.querySelectorAll(".pr-tab"));
         var qIn = document.getElementById("pr-q"), nEl = document.getElementById("pr-n");
         var pager = document.getElementById("pr-pager"), empty = document.getElementById("pr-empty");
+        var narrow = window.matchMedia("(max-width: 767px)");
         var st = { cat: "all", q: "", page: 1 };
         var u = new URLSearchParams(location.search);
         if (u.get("cat") && tabs.some(function (t) { return t.dataset.cat === u.get("cat"); })) st.cat = u.get("cat");
@@ -406,7 +410,8 @@ LIST_JS = r"""
           tabs.forEach(function (t) { var on = t.dataset.cat === st.cat; t.classList.toggle("is-on", on); t.setAttribute("aria-pressed", on); });
           pager.innerHTML = "";
           if (pages > 1) {
-            var start = Math.floor((st.page - 1) / 10) * 10 + 1, end = Math.min(pages, start + 9);
+            var G = narrow.matches ? 5 : 10;  // 휴대폰은 번호 5개씩 (화살표까지 한 줄에 들어가게)
+            var start = Math.floor((st.page - 1) / G) * G + 1, end = Math.min(pages, start + G - 1);
             pager.appendChild(pbtn("&laquo;", 1, { cls: "pr-pg-e", aria: "처음 페이지", disabled: st.page === 1 }));
             pager.appendChild(pbtn("&lsaquo;", Math.max(1, st.page - 1), { cls: "pr-pg-e", aria: "이전 페이지", disabled: st.page === 1 }));
             for (var i = start; i <= end; i++) pager.appendChild(pbtn(String(i), i, { current: i === st.page, aria: i + "페이지" }));
@@ -416,8 +421,9 @@ LIST_JS = r"""
           save();
         }
         tabs.forEach(function (t) { t.addEventListener("click", function () { st.cat = t.dataset.cat; st.page = 1; render(); }); });
-        document.getElementById("pr-search").addEventListener("submit", function (ev) { ev.preventDefault(); st.q = qIn.value; st.page = 1; render(); });
+        document.getElementById("pr-search").addEventListener("submit", function (ev) { ev.preventDefault(); st.q = qIn.value.trim(); st.page = 1; render(); });
         qIn.addEventListener("input", function () { if (!qIn.value && st.q) { st.q = ""; st.page = 1; render(); } });
+        if (narrow.addEventListener) narrow.addEventListener("change", render);
         render();
       })();
 """.replace("@@PER@@", str(PER_PAGE))

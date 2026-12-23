@@ -75,7 +75,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2009-10-13-0c8c55/">봉준호 감독 &quot;제자리걸음하는 것 같아 고통스럽고 괴롭다&quot;</a><span class="pr-adj-d">2009.10.13</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2009-10-13-d260ad/">“맨날 숙소 가서 혼자 우는 게 감독이란 사람들”</a><span class="pr-adj-d">2009.10.13</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2009-10-14-b75bf9/">&#x27;천만감독&#x27; 윤제균, 차기작 가족어드벤처 &#x27;템플스테이&#x27;</a><span class="pr-adj-d">2009.10.14</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -100,7 +100,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

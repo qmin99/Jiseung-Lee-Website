@@ -69,7 +69,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2015-06-30-eaed22/">윤제균 감독, 박준우 셰프 서울국제음식영화제 집행위원 참여</a><span class="pr-adj-d">2015.06.30</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2015-07-09-c2664b/">박효주, &quot;누가 장미고 누가 사람이야?&quot;.. 내츄럴 비주얼 여신 등극</a><span class="pr-adj-d">2015.07.09</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2015-07-09-e51596/">윤제균 감독 “첫술에 배부를 수 있길 진심으로 기원” 축사(서울음식영화제)</a><span class="pr-adj-d">2015.07.09</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -93,7 +93,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

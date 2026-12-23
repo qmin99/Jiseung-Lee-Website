@@ -63,7 +63,6 @@
           <p class="pr-p">이어 “사실 그때 노로바이러스에 걸렸었다. 기억은 나지 않지만 감독님이 그 장면의 연기가 제일 좋았다고 하셨다. 다들 밤샘 촬영을 하는데 힘든 티를 낼 수가 없었다. 그때 기억이 안나긴 하지만 인상 깊은 촬영 순간이다”고 덧붙였다.</p>
           <p class="pr-p">‘섬. 사라진 사람들’은 염전노예사건 관련자가 전원 사망했다는 충격적인 소식과 함께 유일한 생존자이자 목격자인 공정뉴스TV 이혜리 기자(박효주 분)가 혼수상태에 빠지고 사건현장을 모두 담은 취재용 카메라 역시 종적을 알 수 없이 사라져 미궁 속에 빠진 사건의 실체를 파헤치는 ‘사건 목격 스릴러’다. 오는 3월3일 개봉.</p>
           <p class="pr-p">섬 사라진 사람들</p>
-          <p class="pr-p">/온라인 이슈팀 @mkculture.com</p>
           <div class="pr-src">
             <a class="pr-origin" href="https://m.entertain.naver.com/home/article/057/0000912872" target="_blank" rel="noopener noreferrer" data-outlet="MBN">네이버 뉴스에서 기사 원문 보기<svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg><span class="sr-only">(새 창에서 열림)</span></a>
             <p class="pr-v-note">출처: MBN 2016.02.17. 이 기사의 저작권은 MBN에 있습니다.</p>
@@ -96,7 +95,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

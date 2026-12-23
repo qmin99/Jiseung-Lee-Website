@@ -75,7 +75,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-09-16-e4cd51/">끈질긴 악연, 어떻게 끊으시겠습니까?</a><span class="pr-adj-d">2013.09.16</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-10-02-e6e1d5/">쓰고 독한 맛, 깊고 내밀한 시선</a><span class="pr-adj-d">2013.10.02</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-10-14-6c8da6/">[메디팜헬스뉴스] 금연 소셜무비‘세 개의 거울’제3편:‘스모크?’공개</a><span class="pr-adj-d">2013.10.14</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -99,7 +99,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

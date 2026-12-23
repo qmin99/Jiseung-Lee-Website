@@ -81,7 +81,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-12-03-fc7894/">이채영 “동성애 연기? 정혜인 잘생겨 몰입됐어요” [인터뷰]</a><span class="pr-adj-d">2021.12.03</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2021-12-06-d6fc55/">[카드뉴스] 12월 둘째 주 개봉예정영화, &#x27;돈 룩 업&#x27; 外</a><span class="pr-adj-d">2021.12.06</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2021-12-06-052625/">영화 여타짜, 최민철-권용운-김사희-허혜진-김선빈의 활약 예고</a><span class="pr-adj-d">2021.12.06</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -105,7 +105,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

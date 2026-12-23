@@ -94,8 +94,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-03-03-54d832/">[이번 주 개봉작] &#x27;무수단&#x27; 나비처럼 날아 벌처럼 쏘는 이지아의 액션</a><span class="pr-adj-d">2016.03.03</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-03-03-498a11/">[카드뉴스] 금주의 개봉 영화 (3월 3일)</a><span class="pr-adj-d">2016.03.03</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-03-03-79a349/">[새영화] 설행 눈길을 걷다 / 트윈스터즈 / 섬, 사라진 사람들</a><span class="pr-adj-d">2016.03.03</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-03-03-ad9704/">문화클로즈업 (3/3)</a><span class="pr-adj-d">2016.03.03</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -119,7 +119,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

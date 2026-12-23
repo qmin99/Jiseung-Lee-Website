@@ -77,8 +77,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-08-10-c49e93/">“경찰고문 전율” 정지영감독 ‘남영동1985’ 뉴욕 MoMA 특별상영</a><span class="pr-adj-d">2013.08.10</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-08-15-47848b/">서울청소년국제영화제 22일 개막</a><span class="pr-adj-d">2013.08.15</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-07-27-61ed33/">뉴욕MoMA에서 한국영화제 열린다</a><span class="pr-adj-d">2013.07.27</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-08-26-7a53a9/">보건복지부, 금연캠페인으로 소셜무비 ‘세 개의 거울’ 공개</a><span class="pr-adj-d">2013.08.26</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -102,7 +102,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

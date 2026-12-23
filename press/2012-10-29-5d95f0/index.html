@@ -69,7 +69,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2012-10-26-fc9b69/">마동석 기자 변신, 연예계 성상납 문제 다룬 &#x27;노리개&#x27; 주연 확정</a><span class="pr-adj-d">2012.10.26</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2012-10-26-dc9449/">&#x27;돈 크라이 마미-공정사회-나쁜 피&#x27; 미성년 성범죄 영화 줄 이은 이유</a><span class="pr-adj-d">2012.10.26</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2012-10-30-5ed7ed/">‘피눈물 성폭행, 핏빛 복수’ 영화 쏟아진다</a><span class="pr-adj-d">2012.10.30</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -94,7 +94,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

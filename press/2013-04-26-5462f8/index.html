@@ -70,7 +70,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-25-fc5997/">정재영·이성민, 아버지판 공정사회…&#x27;방황하는 칼날&#x27;</a><span class="pr-adj-d">2013.04.25</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-25-aa7f7f/">여전히 미개한 사회를 향한 쓴 소리: &lt;노리개&gt;, &lt;공정사회&gt;</a><span class="pr-adj-d">2013.04.25</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-26-ea8554/">&#x27;공정사회&#x27; 마지막 복수장면의 뒷이야기 공개</a><span class="pr-adj-d">2013.04.26</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -95,7 +95,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

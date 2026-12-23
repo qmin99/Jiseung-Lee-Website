@@ -55,7 +55,7 @@
       <article>
         <header class="pr-v-head">
           <h1 class="pr-v-title">‘섬, 사라진 사람들’ 몬트리올국제영화제 초청…‘염전노예사건’ 다룬 페이크 다큐</h1>
-          <p class="pr-v-meta"><span class="is-outlet">뉴스컬처</span><time datetime="2015-08-24">2015.08.24</time></p>
+          <p class="pr-v-meta"><span class="is-outlet">뉴스컬처</span><span>조인영 인턴기자</span><time datetime="2015-08-24">2015.08.24</time></p>
         </header>
         <div class="pr-v-body">
           <p class="pr-p">영화 ‘섬, 사라진 사람들(감독 이지승)’이 오는 8월 27일부터 9월 7일까지 개최되는 제39회 몬트리올국제영화제 ‘포커스 온 월드 시네마’ 부문에 초청됐다.</p>
@@ -69,10 +69,9 @@
           <p class="pr-p">개봉일: 2015년 하반기 예정</p>
           <p class="pr-p">출연: 박효주, 배성우, 이현욱 외.</p>
           <p class="pr-p">(뉴스컬처=조인영 인턴기자)</p>
-          <p class="pr-p">대한민국 No.1 문화신문 [뉴스컬처]</p>
           <div class="pr-src">
             <a class="pr-origin" href="https://www.nc.press/news/articleView.html?idxno=47347" target="_blank" rel="noopener noreferrer" data-outlet="뉴스컬처">뉴스컬처에서 기사 원문 보기<svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg><span class="sr-only">(새 창에서 열림)</span></a>
-            <p class="pr-v-note">출처: 뉴스컬처 2015.08.24. 이 기사의 저작권은 뉴스컬처에 있습니다.</p>
+            <p class="pr-v-note">출처: 뉴스컬처 조인영 인턴기자 2015.08.24. 이 기사의 저작권은 뉴스컬처에 있습니다.</p>
           </div>
         </div>
       </article>
@@ -102,7 +101,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

@@ -69,7 +69,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-23-3f2b8c/">이현욱, &quot;류준열·변요한과 카페로 3차까지…수다 많이 떤다&quot;(파워타임)</a><span class="pr-adj-d">2016.02.23</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-23-3b8082/">박효주 “섬에서 20일간 촬영, 편의점 없어 힘들어”(파워타임)</a><span class="pr-adj-d">2016.02.23</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-23-75aa85/">최귀화, 2016년의 다작배우?..&#x27;섬&#x27; 비롯 영화만 6편</a><span class="pr-adj-d">2016.02.23</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -94,7 +94,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

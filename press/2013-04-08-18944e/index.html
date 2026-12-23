@@ -82,7 +82,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-08-3f1b25/">&#x27;전설의주먹ㆍ공정사회ㆍ노리개&#x27; 19禁 영화 줄줄이…&#x27;흥행은?&#x27;</a><span class="pr-adj-d">2013.04.08</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-08-0ee600/">경기도·메가박스·김기덕 감독·배우 조재현 다양성영화 지원에 앞장</a><span class="pr-adj-d">2013.04.08</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-09-67056c/">4월 스크린 여배우들 수난..‘불륜에 성상납까지’</a><span class="pr-adj-d">2013.04.09</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -106,7 +106,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

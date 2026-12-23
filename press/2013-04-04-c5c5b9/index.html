@@ -76,8 +76,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-04-417c2b/">경기도 &#x27;다양성영화전용관&#x27; 4곳 개관···2억2900만 지원</a><span class="pr-adj-d">2013.04.04</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-04-d0f563/">도 메가박스와 손잡고 다양성 영화전용관 지원</a><span class="pr-adj-d">2013.04.04</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-04-e892fa/">(독점인터뷰) 첫 주연 장영남 심중고백 &quot;실제 카메라 감독 향해 복수 꿈꾼 적 있다&quot; &lt; 독특한 연예 &lt; OBS플러스 &lt; 기사본문</a><span class="pr-adj-d">2013.04.04</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-04-4dca7b/">성폭행 소재 영화, 아역배우 인권 지킨 방법</a><span class="pr-adj-d">2013.04.04</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -101,7 +101,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

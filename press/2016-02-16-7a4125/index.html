@@ -72,7 +72,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-16-c843dd/">박효주 &quot;기자 역할 도전, 시사프로와 다큐 등 다양한 작품 섭렵&quot;</a><span class="pr-adj-d">2016.02.16</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-16-f0143a/">박효주 SNS에도 넘치는 &#x27;섬.사라진사람들&#x27; 특급 애정</a><span class="pr-adj-d">2016.02.16</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-16-46fe5f/">박효주 “시도하고 도전하는 ‘섬’ 예쁘게 봐줬으면”</a><span class="pr-adj-d">2016.02.16</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -96,7 +96,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

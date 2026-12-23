@@ -80,8 +80,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-18-1668c7/">[이주의 개봉 영화-4월 셋째주] [송 포 유] 경쾌하고 유쾌한 老맨틱 코미...</a><span class="pr-adj-d">2013.04.18</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-18-6ce646/">로마에서 펼쳐지는 엉뚱·발랄 로맨스 &#x27;로마 위드 러브&#x27;</a><span class="pr-adj-d">2013.04.18</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-04-18-a1c053/">[이번 주 개봉 영화] 세계 영화제가 인정한 영화 &#x27;공정사회&#x27; 外</a><span class="pr-adj-d">2013.04.18</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-04-18-7d3efa/">배성우 &quot;&#x27;공정사회&#x27; 나쁜 남편, 엄마들의 공적 됐어요&quot;(인터뷰)</a><span class="pr-adj-d">2013.04.18</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -105,7 +105,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

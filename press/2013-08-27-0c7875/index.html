@@ -69,8 +69,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-08-27-ef41c7/">&#x27;감독데뷔&#x27; 이범수, 언론시사회 아내 동행 &#x27;내조&#x27;</a><span class="pr-adj-d">2013.08.27</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-08-27-dcf274/">&#x27;꼭두각시&#x27; 이범수 &quot;감독 데뷔..신인시절 떠오른다&quot; 소감</a><span class="pr-adj-d">2013.08.27</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-08-26-6d6b3e/">복지부, 배우 이범수 감독 금연 무비 ‘세 개의 거울’ 개봉</a><span class="pr-adj-d">2013.08.26</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-08-27-28b944/">보건복지부, 금연 소셜무비 ‘세 개의 거울 : 제1편 꼭두각시’ 공개</a><span class="pr-adj-d">2013.08.27</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -94,7 +94,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

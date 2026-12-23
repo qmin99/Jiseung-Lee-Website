@@ -74,7 +74,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-12-23-bfa763/">배성우, 음주운전 후 1년…&quot;지금도 잘못 인정&quot; 스크린 복귀 행보 [종합]</a><span class="pr-adj-d">2021.12.23</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-12-15-7a6fae/">&#x27;여타짜&#x27; 이채영, 능수능란 포커 플레이 &quot;실제 카지노 게임 모델&quot;</a><span class="pr-adj-d">2021.12.15</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2022-04-21-0865a4/">&#x27;서울의 공포&#x27;, 올해 칸영화제 ‘판타스틱 7’ 출품작 선정</a><span class="pr-adj-d">2022.04.21</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -99,7 +99,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

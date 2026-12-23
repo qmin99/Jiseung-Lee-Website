@@ -77,8 +77,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2015-08-27-0063c4/">[SS인터뷰]&#x27;오피스&#x27; 배성우 &quot;&#x27;칸의 남자&#x27;는 찬성입니다&quot;</a><span class="pr-adj-d">2015.08.27</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2015-10-16-d1f55f/">[국내뉴스] 독립영화 시간표 나왔습니다</a><span class="pr-adj-d">2015.10.16</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2015-08-25-5d48a3/">&#x27;염전노예&#x27; 사건 다룬 영화…몬트리올영화제 간다</a><span class="pr-adj-d">2015.08.25</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-01-11-7003a7/">‘섬. 사라진 사람들’ 박효주-배성우-이현욱, 시선강탈 스틸 컷 공개</a><span class="pr-adj-d">2016.01.11</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -102,7 +102,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

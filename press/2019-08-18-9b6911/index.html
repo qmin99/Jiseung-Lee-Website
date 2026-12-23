@@ -68,7 +68,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2019-07-12-7fdaf5/">신동욱의 부귀영화관 [5] `진범`과 `난폭한 기록`, 뚝심 보여주는 한국영화</a><span class="pr-adj-d">2019.07.12</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2018-03-02-efbfe5/">[이사람-이효승 태흥영화사 전무]외교관 꿈꾸다 충무로 뛰어들어...부전자전 못말리는 영화가족</a><span class="pr-adj-d">2018.03.02</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2020-04-18-557e0c/">조주빈 범행 수법 닮았다…&#x27;n번방&#x27; 닮은꼴 한국영화 3편</a><span class="pr-adj-d">2020.04.18</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -93,7 +93,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

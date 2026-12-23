@@ -75,8 +75,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2018-01-02-1bbc2b/">[SC줌人] &#x27;라이징★&#x27; 원진아, &#x27;강철비·그사이&#x27;로 쌍끌이 흥행</a><span class="pr-adj-d">2018.01.02</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2018-05-17-64d6e2/">[인터뷰①] 류준열 &quot;내 연기 보는 것 괴로워..단 한번도 만족한 적 없다&quot;</a><span class="pr-adj-d">2018.05.17</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2017-12-12-d23cb7/">[컬처 세상] JTBC 예능 ‘전체관람가’, 작은 영화들의 콘텐츠 경쟁력 보여줬다</a><span class="pr-adj-d">2017.12.12</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2019-08-18-9b6911/">협성문화재단, 단편영화 3편에 각 1000만 원 지원</a><span class="pr-adj-d">2019.08.18</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -100,7 +100,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

@@ -81,7 +81,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-03-09-fcb1b4/">[인터뷰] ‘섬, 사라진 사람들’ 박효주, 뻔한 말의 울림</a><span class="pr-adj-d">2016.03.09</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-03-10-33ffe0/">[3분 Talk]이제훈·변요한만? 한예종 男 라이징 ★는 활약 중</a><span class="pr-adj-d">2016.03.10</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-03-10-509746/">[M+무비로그] ‘섬. 사라진 사람들’ 속 마을 사람들, 낯설지 않죠?</a><span class="pr-adj-d">2016.03.10</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -105,7 +105,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

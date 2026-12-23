@@ -70,7 +70,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-05-24-70b4a7/">영화웹진 씨네쿡 강추 &lt;공정사회&gt; 다운로드 서비스…성폭행범 추적 엄마 스토리(영상보기)</a><span class="pr-adj-d">2013.05.24</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-05-30-504948/">배우 이범수 감독 데뷔, 금연 소셜무비 전격 연출</a><span class="pr-adj-d">2013.05.30</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-05-31-e1ef6f/">&#x27;금연의 날&#x27; 이지승 감독 &quot;자타공인 애연가, 금연캠페인 참여 이유는&quot;</a><span class="pr-adj-d">2013.05.31</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -94,7 +94,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

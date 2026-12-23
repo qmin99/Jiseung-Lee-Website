@@ -70,8 +70,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-10-02-e6e1d5/">쓰고 독한 맛, 깊고 내밀한 시선</a><span class="pr-adj-d">2013.10.02</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-10-24-eb015f/">라미란·장영남·진경, 톱스타보다 바쁜 女 명품조연 3인방</a><span class="pr-adj-d">2013.10.24</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2013-09-16-86ce49/">이지승 감독의 금연 소셜무비 ‘TRAP’ 공개</a><span class="pr-adj-d">2013.09.16</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2013-11-09-a06ab8/">초저예산 영화가 담은 &quot;우리들의 이야기&quot;</a><span class="pr-adj-d">2013.11.09</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -95,7 +95,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

@@ -72,8 +72,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2012-10-09-b8792a/">수위 높은 韓영화, 부산을 흔들다 [BIFF 중간결산①]</a><span class="pr-adj-d">2012.10.09</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2012-10-10-c59d8d/">BIFF must list</a><span class="pr-adj-d">2012.10.10</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2012-10-09-dc75d1/">‘공정사회’ 이지승 감독 “피해자 가족에 카타르시스 주고파”</a><span class="pr-adj-d">2012.10.09</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2012-10-10-a0cf20/">장영남 &quot;성폭행 다룬 &#x27;공정사회&#x27;, 찍고 속상했다&quot;</a><span class="pr-adj-d">2012.10.10</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -97,7 +97,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

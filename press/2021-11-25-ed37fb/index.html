@@ -72,7 +72,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-11-25-e3755a/">&#x27;여타짜&#x27; 이채영 &quot;&#x27;타짜&#x27; 시리즈 아성 넘을 수 없어 부담 있었다&quot; [N현장]</a><span class="pr-adj-d">2021.11.25</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2021-11-25-2be515/">&#x27;여타짜&#x27; 이채영X정혜인X최민철X김사희, 극장에서 만나요</a><span class="pr-adj-d">2021.11.25</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2021-11-25-638fb5/">&#x27;여타짜&#x27; 정혜인 &quot;&#x27;젠더 프리&#x27; 캐릭터, 외적인 부분 고민 많았다&quot; [N현장]</a><span class="pr-adj-d">2021.11.25</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -96,7 +96,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

@@ -71,7 +71,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-12-02-4e836a/">이채영 &quot;섹시 이미지, &#x27;유교걸&#x27;이라 스트레스였는데…배가 불렀다, 지금은 땡큐&quot; [MD인터뷰②]</a><span class="pr-adj-d">2021.12.02</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2021-12-02-ef5dd8/">[인터뷰③] &#x27;여타짜&#x27; 이채영 &quot;성적인 장면, 현시대에 맞춰 표현&quot;</a><span class="pr-adj-d">2021.12.02</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2021-12-02-caf711/">이채영 “정혜인과 동성애 연기? 새롭더라” [인터뷰 ①]</a><span class="pr-adj-d">2021.12.02</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -96,7 +96,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

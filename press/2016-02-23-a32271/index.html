@@ -71,8 +71,8 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-23-40baa9/">&#x27;파워타임&#x27; 이현욱, &quot;류준열, 잘 되길 바랐는데 자랑스럽다&quot;</a><span class="pr-adj-d">2016.02.23</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-23-a6e5ca/">&#x27;파워타임&#x27; 이현욱, &quot;외모 콤플렉스? 입체적인 얼굴 원한다&quot;</a><span class="pr-adj-d">2016.02.23</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-23-103d3f/">&#x27;섬. 사라진 사람들&#x27; 이현욱, &quot;류준열과 영화 찍으며 한방 생활해…자랑스럽다&quot; &#x27;눈길&#x27;</a><span class="pr-adj-d">2016.02.23</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-23-178fab/">[리뷰] ‘섬. 사라진 사람들’ 카메라 밖 숨겨진 진실</a><span class="pr-adj-d">2016.02.23</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -96,7 +96,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

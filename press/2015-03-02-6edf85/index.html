@@ -80,7 +80,7 @@
         </div>
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
-        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2015-03-02-58cf55/">[M+라이징 피플] 이지연, 도도한 외모는 ‘속임수’ 연기열정+솔직함이 ‘본 매력’</a><span class="pr-adj-d">2015.03.02</span></li>
+        <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2015-01-12-3cbafa/">[bnt화보] ‘사랑만 할래’ 이현욱, 이지승 감독의 ‘사라진 내일(가제)’ 출연 확정</a><span class="pr-adj-d">2015.01.12</span></li>
         <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2015-04-22-cdeb41/">&#x27;어벤져스2&#x27;에 담긴 한국, 그리고 한국에 없었던 영웅들</a><span class="pr-adj-d">2015.04.22</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
@@ -105,7 +105,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

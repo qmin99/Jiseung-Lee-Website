@@ -72,7 +72,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2017-03-07-31a426/">[단독] 김주혁, 영화 &#x27;짝꿍&#x27; 출연 물망…&#x27;공조&#x27; 흥행 잇는다</a><span class="pr-adj-d">2017.03.07</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2017-03-14-a19d07/">[단독] &quot;악역벗고 조력자&quot; 김주혁 차기작 &#x27;흥부&#x27; 정우와 호흡</a><span class="pr-adj-d">2017.03.14</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2017-05-01-90818d/">&quot;死産한 아이 같아 잊을 수 없는 작품&quot;</a><span class="pr-adj-d">2017.05.01</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -96,7 +96,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

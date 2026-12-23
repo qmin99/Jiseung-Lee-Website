@@ -77,7 +77,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-16-9667f9/">‘섬, 사라진 사람들’ 배성우 “출연 제안, 깊게 생각하진 않았다”</a><span class="pr-adj-d">2016.02.16</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-16-863706/">‘섬, 사라진 사람들’ 출연 박효주, 과거 ‘김제동 소개팅녀’ 언급 눈길</a><span class="pr-adj-d">2016.02.16</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-16-e6f7f5/">‘섬, 사라진 사람들’, 박효주 배성우 이현욱 등이 밝힌 색다른 촬영 소감은?</a><span class="pr-adj-d">2016.02.16</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -101,7 +101,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

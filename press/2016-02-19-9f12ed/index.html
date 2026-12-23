@@ -74,7 +74,7 @@
       </article>
       <ul class="pr-adjs" aria-label="다른 기사">
         <li class="pr-adj is-prev"><span class="pr-adj-k">이전글</span><a href="/press/2016-02-19-6a8e3b/">‘섬. 사라진 사람들’, 아찔하고도 유쾌한 섬 촬영 에피소드 공개</a><span class="pr-adj-d">2016.02.19</span></li>
-        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-20-644d94/">[영화공감] &#x27;응팔&#x27; ★들의 스크린 복귀 &quot;반갑구먼 반가워요&quot;</a><span class="pr-adj-d">2016.02.20</span></li>
+        <li class="pr-adj is-next"><span class="pr-adj-k">다음글</span><a href="/press/2016-02-22-06fd7b/">&#x27;섬.사라진 사람들&#x27; 박효주 눈으로 본 진짜 현실 [무비뷰]</a><span class="pr-adj-d">2016.02.22</span></li>
       </ul>
       <div class="pr-back"><a href="/press/" id="pr-back">목록으로</a></div>
     </main>
@@ -98,7 +98,7 @@
           var a = ev.target.closest("a[href]"); if (!a || !window.gtag) return;
           var href = a.getAttribute("href");
           if (a.classList.contains("pr-origin")) gtag("event", "press_origin", { outlet: a.dataset.outlet });
-          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").dataset.outlet, location: "press_list" });
+          else if (a.closest(".pr-r")) gtag("event", "press_open", { outlet: a.closest(".pr-r").querySelector(".pr-c-src").textContent, location: "press_list" });
           else if (/docs\.google\.com\/forms|forms\.gle/.test(href)) gtag("event", "apply_click", { location: "press_nav", link_url: href });
         });
       })();

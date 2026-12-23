@@ -866,9 +866,9 @@
             >수상</a
           >
           <a
-            href="#media"
+            href="#press"
             class="hover-underline hover:text-brand-light transition-colors"
-            >미디어</a
+            >보도</a
           >
           <a
             href="#academy"
@@ -921,7 +921,7 @@
         <a href="#about" class="text-brand-light/80 hover:text-brand-gold">대표</a>
         <a href="#filmography" class="text-brand-light/80 hover:text-brand-gold">작품</a>
         <a href="#awards" class="text-brand-light/80 hover:text-brand-gold">수상</a>
-        <a href="#media" class="text-brand-light/80 hover:text-brand-gold">미디어</a>
+        <a href="#press" class="text-brand-light/80 hover:text-brand-gold">보도</a>
         <a href="#academy" class="text-brand-light/80 hover:text-brand-gold">워크샵</a>
         <a href="#graduates" class="text-brand-light/80 hover:text-brand-gold">수료생 작품 · 후기</a>
         <a href="#contact" class="text-brand-light/80 hover:text-brand-gold">문의</a>
@@ -2215,13 +2215,13 @@
       </div>
     </section>
     <section
-      id="media"
+      id="press"
       class="w-full bg-[#111111] border-y border-white/5 relative z-10"
     >
       <div class="pt-32 pb-56 px-6 md:px-12 max-w-7xl mx-auto">
         <div class="text-center mb-16 fade-up">
           <h3 class="font-cinzel text-sm text-brand-gold tracking-[0.3em] mb-2">
-            MEDIA
+            PRESS
           </h3>
           <h2 class="font-serif text-3xl md:text-4xl font-light">
             인터뷰 & 보도
@@ -2342,6 +2342,12 @@
                 >Read More →</span
               >
             </div>
+          </a>
+        </div>
+        <div class="text-center fade-up" style="margin-top:56px">
+          <a href="/press/" class="inline-flex items-center gap-3 border border-brand-gold/70 text-brand-gold rounded-sm hover:bg-brand-gold/10 transition-colors font-sans text-sm tracking-wider" style="padding:13px 26px">
+            기사 전체 보기
+            <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
           </a>
         </div>
       </div>
@@ -3187,12 +3193,35 @@
           g.set(slot, { height: 0 });
           g.set(reelWeb, { width: s0.width, height: s0.height, marginBottom: 0 });
           const ln = reelWeb.querySelector(".rv-ln"), rvb = reelWeb.querySelector(".rv-box");
-          const tl = g.timeline({ onComplete() {
+          // 날아가는 중에 스크롤하면 붙잡지 않고 바로 끝 모습으로 보낸다 (로고가 허공에 떠 있지 않게)
+          let settled = false, offSkip = () => {};
+          const settle = () => {
+            if (settled) return; settled = true;
+            offSkip();
             hero.classList.add("rw-on"); reelWeb.classList.add("is-open");
             g.set([slot, reelWeb], { clearProps: "width,height,marginBottom" });
             g.set(rvb, { clearProps: "clipPath" });
             box.remove();
-          } });
+          };
+          const tl = g.timeline({ onComplete: settle });
+          const skipFly = () => {
+            if (settled) return;
+            tl.progress(1, true).kill();
+            if (!web.started) web.start();
+            settle();
+          };
+          const onFlyScroll = () => { if (window.scrollY > 8) skipFly(); };
+          const onFlyKey = (e) => { if (["Space", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"].indexOf(e.code) >= 0) skipFly(); };
+          offSkip = () => {
+            window.removeEventListener("wheel", skipFly);
+            window.removeEventListener("touchmove", skipFly);
+            window.removeEventListener("scroll", onFlyScroll);
+            window.removeEventListener("keydown", onFlyKey);
+          };
+          window.addEventListener("wheel", skipFly, { passive: true });
+          window.addEventListener("touchmove", skipFly, { passive: true });
+          window.addEventListener("scroll", onFlyScroll, { passive: true });
+          window.addEventListener("keydown", onFlyKey);
           const navFlash = (at) => tl.fromTo(navImg, { filter: "brightness(1)" }, { filter: "brightness(2.2) drop-shadow(0 0 10px rgba(227,200,143,.85))", duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", clearProps: "filter" }, at);
           // 글자와 구름은 연기처럼 천천히 흩어짐
           const dissolve = (at) => tl

@@ -500,7 +500,7 @@
       .phase1-wrapper {
         position: absolute;
         inset: auto !important; /* 중앙 정렬 유지 */
-        width: 85vw; /* 모바일에서 화면 85% 가득 채우기 */
+        width: 78vw; /* 모바일: 쌓이는 포스터가 화면 안에 들어오게 */
         height: auto;
         aspect-ratio: 2 / 3;
         border-radius: 3px;
@@ -522,8 +522,8 @@
         border-radius: 3px;
         pointer-events: none; /* 클릭 방해 금지 */
 
-        /* 화면 속으로 빨려 들어가는 내부 그림자 */
-        box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.95);
+        /* 화면 속으로 빨려 들어가는 내부 그림자 (12/23: 포스터가 잘 보이게 가장자리만 살짝) */
+        box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.42);
         /* 감독님이 픽하신 딥 다크 골드 테두리 */
         border: 4px solid rgba(80, 58, 24, 0.855);
       }
@@ -535,16 +535,23 @@
         object-fit: cover;
         display: block;
         border-radius: 3px;
-        filter: brightness(0.85); /* 톤 다운시켜서 무게감 부여 */
+        filter: brightness(1) contrast(1.03); /* 12/23: 어둡게 누르지 않고 포스터 그대로 */
       }
 
       /* 데스크탑 크기 유지 */
       @media (min-width: 769px) {
         .phase1-wrapper {
-          height: 85vh;
+          height: 72vh;
           width: auto;
         }
       }
+
+      /* 포스터 액자: 얇은 크림 여백 + 비스듬한 빛 반사 한 줄 (12/23 확정, 시안의 "A 얇은크림") */
+      .phase1-wrapper { background: #e6e0d3; padding: 1.2%; box-sizing: border-box; border-radius: 1px; box-shadow: 0 28px 60px rgba(0,0,0,.85), 0 2px 8px rgba(0,0,0,.6); }
+      .phase1-wrapper::after { border: 0; inset: 1.2%; border-radius: 0;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), inset 0 0 40px rgba(0,0,0,.35);
+        background: linear-gradient(125deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.04) 28%, transparent 46%); }
+      .phase1-poster { filter: brightness(.92) contrast(1.02); border-radius: 0; }
       /* 6각형 이미지 크롭용 CSS */
       .clip-hexagon {
         clip-path: polygon(
@@ -721,6 +728,7 @@
         id="intro-posters"
         class="absolute inset-0 z-0 flex items-center justify-center"
       ></div>
+      <div id="intro-flash" class="absolute inset-0 z-10 pointer-events-none" style="background:#fff;opacity:0"></div>
     </div>
 
     <!-- 로딩에서 조립된 뒤 첫 화면 자리로 이동하는 로고 -->
@@ -2480,7 +2488,7 @@
             </details>
             <details>
               <summary>수업은 어디에서 하나요?</summary>
-              <p>서울 강남구 본사와 중구 제작사무실에서 진행합니다. 정확한 주소는 페이지 맨 아래에 있습니다.</p>
+              <p>서울 중구 동호로8가길 39, 1층 제작사무실에서 진행합니다. 약수역에서 가깝습니다. 과정에 따라 강남 본사나 촬영 현장 등 다른 장소에서 진행되기도 합니다.</p>
             </details>
           </div>
         </div>
@@ -2732,7 +2740,8 @@
 
         // --- 1. 포스터 차르륵 ---
         const posterContainer = $("#intro-posters");
-        const posters = ["해운대.webp", "여타짜.webp", "공정사회.webp", "avengers.webp", "통증.jpg", "청춘만화.webp"].map((src) => {
+        // 12/23: 8장, 마지막(맨 위·부채 가운데)은 청춘만화
+        const posters = ["해운대.webp", "여타짜.webp", "공정사회.webp", "avengers.webp", "통증.jpg", "섬_사라진_사람들.webp", "색즉시공.jpg", "청춘만화.webp"].map((src) => {
           const wrapper = document.createElement("div");
           wrapper.className = "phase1-wrapper";
           const img = document.createElement("img");
@@ -2769,15 +2778,92 @@
             tl.resume();
           });
         });
+        // 포스터가 여러 각도에서 날아와 쌓임. 점점 빨라지되 겹쳐 흘러가게(부드럽게 감속하며 안착)
+        const flashEl = $("#intro-flash");
+        const flash = (at, o, d) => tl.fromTo(flashEl, { opacity: o }, { opacity: 0, duration: d, ease: "power2.out", immediateRender: false }, at);
+        const n = posters.length, mid = (n - 1) / 2;
+        const ANG = [-22, 18, -8, 26, -16, 14, -24, 20, -12, 22];
+        const OFF = [[-4, 2], [5, -3], [-2, -4], [4, 3], [-5, 1], [3, -2], [-3, 3], [5, 2], [-4, -2], [2, 4]];
+        const ang = posters.map((_, i) => (i === n - 1 ? 6 : ANG[i]));
+        const offs = posters.map((_, i) => (i === n - 1 ? [0, 0] : OFF[i]));
+        // 12/23: 간격 0.52초 → 0.36초. 장마다 멈춰 보이는 시간을 늘려 영화가 읽히게
+        const narrow0 = innerWidth < 769;
+        const gaps = posters.map((_, i) => 0.52 - 0.16 * Math.pow(i / Math.max(1, n - 2), 0.8));
+        const OS = narrow0 ? 1.3 : 2; // 착지 위치를 더 흩어서 밑에 깔린 포스터도 가장자리가 보이게
+        // 부채꼴 축(아래쪽)을 처음부터 잡아 둬서 펼칠 때 자리가 튀지 않게
+        gsap.set(posters, { transformOrigin: "50% 50%" });
+        let ps = p1, last = p1;
         posters.forEach((el, i) => {
-          const t = p1 + i * 0.32;
-          const last = i === posters.length - 1;
-          tl.fromTo(el, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 0.85, duration: last ? 1.0 : 0.32, ease: last ? "power1.out" : "none" }, t);
-          tl.to(el, { opacity: 0, duration: last ? 0.3 : 0.05 }, t + (last ? 1.0 : 0.27));
+          const hero = i === n - 1; // 맨 위 청춘만화는 조금 더 여유 있게
+          const side = i % 2 ? 1 : -1, fx = side * 26;
+          const D = hero ? 0.58 : 0.48; // 12/23 부드럽게: 감속하며 내려앉음 (전엔 가속해서 꽝 부딪힘)
+          // 1) 내려옴: 빠르게 들어와서 천천히 내려앉음 → 딱딱하게 부딪히지 않고 스르르 안착
+          tl.fromTo(el, { scale: 1.4, rotation: ang[i] * 1.5, x: fx + "vw", y: (i % 3 - 1) * 14 + "vh" },
+            { scale: 1, rotation: ang[i] * 0.22, x: offs[i][0] * OS + "vw", y: offs[i][1] * OS + "vh", duration: D, ease: "power3.out" }, ps)
+            .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "sine.out" }, ps);
+          // 2) 거의 내려앉는 순간: 아주 약한 빛 + 살짝 눌림 (전보다 절반 이하)
+          const hit = ps + D * 0.45;
+          flash(hit, hero ? 0.12 : 0.05, hero ? 0.6 : 0.45);
+          const a = hero ? 3 : 1.2 + i * 0.12;
+          tl.fromTo(posterContainer, { x: -side * a * 0.5, y: a * 0.7 }, { x: 0, y: 0, duration: hero ? 0.7 : 0.55, ease: "sine.out", immediateRender: false }, hit);
+          last = ps + D;
+          ps += gaps[i];
         });
+        // 12/23: 진짜 부채 모양. 모든 포스터가 아래쪽 한 점(부채 사북)을 축으로 돌며 반원으로 펼쳐짐.
+        // 맨 위 청춘만화는 가운데에 똑바로 서고, 가장자리로 갈수록 한 장씩 아래에 깔림 → 장마다 바깥쪽이 넓게 드러남
+        const F = last + 0.35; // 맨 위 청춘만화가 내려앉은 뒤 한 박자 쉬고 펼침
+        const VW = innerWidth, VH = innerHeight, narrow = VW < 769;
+        const W0 = posters[0].offsetWidth, H0 = posters[0].offsetHeight, AR = W0 / H0;
+        const K = 0.25; // 사북이 포스터 아래 끝보다 얼마나 더 아래에 있나 (포스터 높이 비율)
+        const HALF = ((narrow ? 40 : 66) * Math.PI) / 180; // 가운데에서 양 끝까지 벌어지는 각 (폰은 좁아서 덜 벌림)
+        // 화면에 들어가는 크기: 가로는 양 끝 포스터의 바깥 위 모서리, 세로는 가운데 포스터 꼭대기 ~ 양 끝 포스터 아래 모서리
+        // (폰은 포스터가 너무 작아지지 않게 양 끝 모서리가 화면 밖으로 조금 나가는 것을 허용)
+        const halfWk = (AR / 2) * Math.cos(HALF) + (K + 1) * Math.sin(HALF);
+        const lowK = Math.max(-K, (AR / 2) * Math.sin(HALF) - K * Math.cos(HALF));
+        const fhW = (VW * (narrow ? 0.6 : 0.46)) / halfWk, fhH = (VH * (narrow ? 0.62 : 0.86)) / (K + 1 + lowK);
+        const fs = Math.min(narrow ? 1 : 0.95, fhW / H0, fhH / H0); // 펼칠 때 크기
+        const PY = (K + 1 - lowK) / 2; // 부채 전체가 화면 가운데 오도록 사북을 둘 높이 (화면 가운데에서 아래로, 포스터 높이 비율)
+        // 자리: 청춘만화(맨 위)는 가운데, 나머지는 앞 절반 왼쪽·뒤 절반 오른쪽. -1 왼쪽 끝 ~ 0 가운데 ~ 1 오른쪽 끝
+        const hi = n - 1, nl = Math.ceil(hi / 2), nr = hi - nl;
+        const fanPos = posters.map((_, i) => (i === hi ? 0 : i < nl ? -(nl - i) / nl : (i - nl + 1) / Math.max(1, nr)));
+        const th = fanPos.map((v) => v * HALF);
+        const st = posters.map(() => ({ x: 0, y: 0, r: 0 }));
+        const fan = { t: 0 };
+        // t 0→1: 쌓인 자리에서 출발해 사북을 축으로 돌며 펼쳐짐 (가운데는 0, 바깥일수록 많이 돔)
+        const placeFan = () => {
+          const t = fan.t, sc = 1 + (fs - 1) * t, fh = H0 * sc, rc = (K + 0.5) * fh, py = PY * fh;
+          posters.forEach((el, i) => {
+            const ang = th[i] * t;
+            gsap.set(el, {
+              x: (1 - t) * st[i].x + rc * Math.sin(ang),
+              y: (1 - t) * (st[i].y + rc) + t * py - rc * Math.cos(ang),
+              rotation: (1 - t) * st[i].r + (ang * 180) / Math.PI,
+              scale: sc,
+            });
+          });
+        };
+        // 가장자리부터 날아감: 바깥쪽 먼저, 청춘만화가 마지막
+        const out = (i) => (1 - Math.abs(fanPos[i])) * 0.18;
+        tl.set(posters, { zIndex: (i) => Math.round(100 - Math.abs(fanPos[i]) * 60) }, F)
+          .to(fan, {
+            t: 1, duration: 1.15, ease: "power3.inOut",
+            // 쌓인 자리(착지 위치)에서 출발. vw·vh로 넣은 값이라 화면 크기로 px 환산
+            onStart() {
+              posters.forEach((el, i) => {
+                st[i] = { x: (offs[i][0] * OS * VW) / 100, y: (offs[i][1] * OS * VH) / 100, r: ang[i] * 0.22 };
+              });
+            },
+            onUpdate: placeFan,
+          }, F)
+          // 다 펼친 채로 1.4초 머문 뒤, 부채살 방향으로 바깥을 향해 흩어짐. 날아가는 끝무렵에만 흐려짐(반투명 겹침 방지)
+          .to(posters, {
+            x: (i) => "+=" + Math.sin(th[i]) * VH * 1.5, y: (i) => "-=" + (Math.cos(th[i]) * VH * 1.5 + VH * 0.2),
+            rotation: (i) => "+=" + fanPos[i] * 30, duration: 0.8, ease: "power2.in", stagger: out,
+          }, F + 2.55)
+          .to(posters, { opacity: 0, duration: 0.35, ease: "none", stagger: out }, F + 2.95);
 
         // --- 2. 로고 조립 ---
-        const L = p1 + (posters.length - 1) * 0.32 + 1.3 + 0.35;
+        const L = F + 3.3; // 포스터가 거의 다 빠질 때 로고
         tl.fromTo("#p-cloud-l", { opacity: 0, scale: 0.35, x: 30 }, { opacity: 1, scale: 1, x: 0, duration: 0.8, ease: "back.out(1.7)" }, L)
           .fromTo("#p-cloud-r", { opacity: 0, scale: 0.35, x: -30 }, { opacity: 1, scale: 1, x: 0, duration: 0.8, ease: "back.out(1.7)" }, L + 0.08)
           .fromTo("#p-rocket", { opacity: 0, yPercent: 22, rotation: -5 }, { opacity: 1, yPercent: 0, rotation: 0, duration: 1.15, ease: "power3.out" }, L + 0.12)

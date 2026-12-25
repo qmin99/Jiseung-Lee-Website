@@ -749,6 +749,128 @@
 
     </style>
     <link rel="stylesheet" href="tailwind.css" />
+    <style id="bp-css">
+/* 보도 기사 팝업 (스포츠조선 2026-12-25 기사 전문). 어둡게 비치는 유리 카드
+   웹: 첫 화면 오른쪽 카드, 첫 화면 내용은 왼쪽으로 비켜 섬. 폰: 아래 시트(위 30%는 남김) */
+#bp {
+  --paper: rgba(24, 23, 21, .58); --bf: blur(30px) saturate(1.35); --edge: rgba(255, 255, 255, .13); --r: 14px; --fig-r: 8px; --fig-h: 220px;
+  --shadow: 0 40px 100px -30px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --ink: #fff; --body: rgba(255, 255, 255, .8); --mute: rgba(255, 255, 255, .5); --line: rgba(255, 255, 255, .09); --sep: rgba(255, 255, 255, .2);
+  --x: rgba(255, 255, 255, .1); --x-h: rgba(255, 255, 255, .2); --x-ink: #fff; --src-line: rgba(255, 255, 255, .24);
+  --bar: rgba(0, 0, 0, .16); --bar-h: rgba(255, 255, 255, .05); --bar-ink: rgba(255, 255, 255, .76);
+  --meta-b: #d6b878; --check: #d6b878; --cta-bg: #c5a059; --cta-ink: #111; --cta-h: #d3b06b; --fig-filter: saturate(.85) brightness(.96);
+  --focus: #d6b878;
+  position: absolute; inset: 0; z-index: 30; pointer-events: none; font-family: "Noto Sans KR", sans-serif; text-align: left;
+}
+#bp[hidden] { display: none; }
+#bp .bp-scrim { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+#bp .bp-box {
+  position: absolute; display: flex; flex-direction: column; overflow: hidden; pointer-events: auto;
+  background: var(--paper); -webkit-backdrop-filter: var(--bf); backdrop-filter: var(--bf);
+  color: var(--body); border: 1px solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow);
+  opacity: 0; transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+}
+#bp .bp-box:focus { outline: none; }
+#bp.is-in .bp-box { opacity: 1; transform: none; }
+#bp.is-in .bp-scrim { opacity: 1; }
+#bp.is-out .bp-box, #bp.is-out .bp-scrim { opacity: 0; transition-duration: .3s; }
+
+/* 크게 누르기 쉬운 닫기 */
+#bp .bp-x {
+  position: absolute; z-index: 4; top: 14px; right: 14px; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--x); color: var(--x-ink); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background-color .2s, transform .2s;
+}
+#bp .bp-x:hover { background: var(--x-h); transform: scale(1.04); }
+
+#bp .bp-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--sep) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+#bp .bp-scroll > * { flex: none; }
+#bp .is-down .bp-scroll { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 28px), transparent); }
+#bp .bp-scroll::-webkit-scrollbar { width: 6px; }
+#bp .bp-scroll::-webkit-scrollbar-thumb { background: var(--sep); border-radius: 3px; }
+
+#bp .bp-head { padding: 30px 28px 0; }
+#bp .bp-meta { margin: 0; padding-right: 56px; display: flex; align-items: center; flex-wrap: wrap; row-gap: 6px; font-size: 12.5px; line-height: 1; color: var(--mute); }
+#bp .bp-meta b { font-weight: 500; color: var(--meta-b); }
+#bp .bp-meta span { padding-left: 10px; margin-left: 10px; border-left: 1px solid var(--sep); }
+#bp .bp-h { margin: 16px 0 0; font: 500 22px/1.5 "Noto Serif KR", serif; color: var(--ink); letter-spacing: -.02em; word-break: keep-all; text-wrap: balance; }
+#bp .bp-nw { white-space: nowrap; }
+
+#bp .bp-fig { position: relative; margin: 22px 28px 0; }
+#bp .bp-fig img { display: block; width: 100%; height: var(--fig-h); object-fit: cover; object-position: 50% 16%; border-radius: var(--fig-r); background: var(--line); filter: var(--fig-filter); }
+#bp .bp-fig figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--mute); }
+
+#bp .bp-text { padding: 22px 28px 0; }
+#bp .bp-text p { margin: 0 0 1.05em; font-size: 15px; line-height: 1.85; font-weight: 400; color: var(--body); word-break: keep-all; }
+#bp .bp-copy { margin: 6px 28px 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; color: var(--mute); }
+
+#bp .bp-foot { padding: 14px 20px; border-top: 1px solid var(--line); }
+#bp .bp-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#bp .bp-acts a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 46px; border-radius: 3px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color .2s, border-color .2s, color .2s; }
+#bp .bp-src { border: 1px solid var(--src-line); color: var(--ink); }
+#bp .bp-src:hover { border-color: var(--ink); }
+#bp .bp-cta { background: var(--cta-bg); color: var(--cta-ink); }
+#bp .bp-cta:hover { background: var(--cta-h); }
+
+/* 오늘 하루 보지 않기 / 닫기 */
+#bp .bp-bar { display: flex; align-items: stretch; justify-content: space-between; background: var(--bar); border-top: 1px solid var(--line); }
+#bp .bp-bar button { display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 20px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--bar-ink); cursor: pointer; transition: color .2s, background-color .2s; }
+#bp .bp-bar button:hover { color: var(--ink); background-color: var(--bar-h); }
+#bp .bp-today svg { flex: none; color: var(--check); }
+#bp .bp-bar .bp-close { border-left: 1px solid var(--line); padding: 0 22px; }
+#bp a:focus-visible, #bp button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* 웹: 첫 화면 오른쪽 카드 (자리·크기는 JS가 영상 틀과 문구·버튼을 재서 정함) */
+#bp.m-card .bp-scrim { background: linear-gradient(to left, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 42%); }
+#bp.m-card .bp-box { top: var(--bp-top, 92px); right: var(--bp-r, 32px); width: var(--bp-w, 380px); height: var(--bp-h, 640px); transform: translateX(30px); }
+#bp.m-card.is-in .bp-box { transform: none; }
+#bp.m-card .bp-h { font-size: 21px; }
+#bp.m-card.is-out .bp-box { transform: translateX(20px); }
+
+/* 카드가 떠 있는 동안 첫 화면 내용(영상·문구·버튼)은 카드 왼쪽 자리 가운데로 비켜 섬. 인스타·유튜브 버튼은 잠깐 숨김 */
+#hero .hero-content { transform-origin: var(--bp-ox, 50%) var(--bp-oy, 50%); transition: translate .9s cubic-bezier(.2,.7,.2,1), scale .9s cubic-bezier(.2,.7,.2,1); }
+#hero .hero-scroll { transition: translate .9s cubic-bezier(.2,.7,.2,1); }
+#hero.bp-room .hero-content { translate: var(--bp-dx, 0px) 0; scale: var(--bp-s, 1); }
+#hero.bp-room .hero-scroll { translate: var(--bp-dx, 0px) 0; }
+#hero .hero-social { transition: opacity .5s ease .35s, visibility 0s linear .35s; }
+#hero.bp-room .hero-social { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+
+/* 폰: 아래 시트 */
+#bp.m-sheet { position: fixed; z-index: 70; }
+#bp.m-sheet .bp-scrim { background: rgba(0, 0, 0, .55); pointer-events: auto; }
+#bp.m-sheet .bp-box { left: 0; right: 0; bottom: 0; top: 30%; border-bottom: 0; border-radius: 16px 16px 0 0; transform: translateY(104%); transition: opacity .3s ease, transform .62s cubic-bezier(.2,.8,.2,1); }
+#bp.m-sheet.is-in .bp-box { transform: none; }
+#bp.m-sheet.is-out .bp-box { transform: translateY(104%); transition-duration: .34s; }
+#bp.m-sheet .bp-box::before { content: ""; position: absolute; z-index: 4; top: 8px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--sep); transition: opacity .25s; }
+#bp.m-sheet .bp-box.is-down::before { opacity: 0; }
+#bp.m-sheet .bp-x { top: 14px; right: 12px; }
+#bp.m-sheet .bp-head { padding: 28px 20px 0; }
+#bp.m-sheet .bp-h { font-size: 20px; margin-top: 14px; }
+#bp.m-sheet .bp-fig { margin: 20px 20px 0; }
+#bp.m-sheet { --fig-h: 200px; }
+#bp.m-sheet .bp-text { padding: 20px 20px 0; }
+#bp.m-sheet .bp-copy { margin-left: 20px; margin-right: 20px; }
+#bp.m-sheet .bp-foot { padding: 12px 16px; }
+#bp.m-sheet .bp-bar button { padding-left: 16px; }
+#bp.m-sheet .bp-bar { padding-bottom: env(safe-area-inset-bottom); }
+/* 태블릿처럼 넓은 화면의 시트: 가운데 640px */
+@media (min-width: 680px) {
+  #bp.m-sheet .bp-box { width: 640px; margin: 0 auto; top: 18%; }
+  #bp.m-sheet { --fig-h: 300px; }
+  #bp.m-sheet .bp-head { padding: 30px 32px 0; }
+  #bp.m-sheet .bp-h { font-size: 22px; }
+  #bp.m-sheet .bp-fig { margin: 22px 32px 0; }
+  #bp.m-sheet .bp-text { padding: 22px 32px 0; }
+  #bp.m-sheet .bp-copy { margin-left: 32px; margin-right: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bp .bp-box, #bp.m-card .bp-box, #bp.m-sheet .bp-box, #bp.m-card.is-out .bp-box, #bp.m-sheet.is-out .bp-box { transition: opacity .3s; transform: none; }
+  #hero .hero-content, #hero .hero-scroll { transition: none; }
+}
+    </style>
   </head>
   <body class="antialiased selection:bg-brand-gold selection:text-brand-black">
     <div
@@ -2229,8 +2351,44 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <a
-            href="/press/2016-03-08-447d43/"
+            href="/press/2026-12-24-eedc6b/"
             class="group block border border-white/10 hover:border-brand-gold/50 transition-colors bg-brand-black fade-up delay-100 h-full flex flex-col overflow-hidden"
+          >
+            <div
+              class="relative w-full aspect-[16/9] overflow-hidden bg-[#1a1a1a] border-b border-white/10"
+            >
+              <img
+                src="profile_jiseung_lee.jpg"
+                alt="이지승 감독"
+                class="w-full h-full object-cover object-[center_15%] opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+              />
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <p class="font-sans text-xs text-brand-gold mb-4 tracking-wider">
+                WORKSHOP NEWS
+              </p>
+              <h4
+                class="font-serif text-lg mb-4 group-hover:text-brand-gold transition-colors leading-snug flex-grow"
+              >
+                전 한국영화아카데미 교수 이지승 감독, 실전 영화제작교육 <span class="whitespace-nowrap">‘하이컨셉픽쳐스 워크숍’</span> 개설
+              </h4>
+              <p
+                class="font-sans text-sm text-brand-muted font-light leading-relaxed mb-6 line-clamp-3"
+              >
+                AI 시대, 실사 영화제작의 본질에 집중. 비전공자, 초보자, 직장인
+                누구나 영화감독에 도전할 수 있는 실전 워크숍이 2027년 1월 첫째
+                주 개강한다.
+              </p>
+              <span
+                class="font-sans text-xs text-brand-light/50 tracking-widest uppercase group-hover:text-brand-light transition-colors mt-auto"
+                >Read More →</span
+              >
+            </div>
+          </a>
+
+          <a
+            href="/press/2016-03-08-447d43/"
+            class="group block border border-white/10 hover:border-brand-gold/50 transition-colors bg-brand-black fade-up delay-200 h-full flex flex-col overflow-hidden"
           >
             <div
               class="relative w-full aspect-[16/9] overflow-hidden bg-[#1a1a1a] border-b border-white/10"
@@ -2266,7 +2424,7 @@
 
           <a
             href="/press/2012-12-06-69e287/"
-            class="group block border border-white/10 hover:border-brand-gold/50 transition-colors bg-brand-black fade-up delay-200 h-full flex flex-col overflow-hidden"
+            class="group block border border-white/10 hover:border-brand-gold/50 transition-colors bg-brand-black fade-up delay-300 h-full flex flex-col overflow-hidden"
           >
             <div
               class="relative w-full aspect-[16/9] overflow-hidden bg-[#1a1a1a] border-b border-white/10"
@@ -2293,43 +2451,6 @@
                 한국 상업영화의 굵직한 궤적을 그려온 프로듀서 이지승. 그가 처음
                 메가폰을 잡은 영화 《공정사회》를 통해 한국 사회의 부조리를
                 날카롭게 꼬집는다. 베테랑 영화인의 새로운 시선.
-              </p>
-              <span
-                class="font-sans text-xs text-brand-light/50 tracking-widest uppercase group-hover:text-brand-light transition-colors mt-auto"
-                >Read More →</span
-              >
-            </div>
-          </a>
-
-          <a
-            href="/press/2012-06-20-c0faca/"
-            class="group block border border-white/10 hover:border-brand-gold/50 transition-colors bg-brand-black fade-up delay-300 h-full flex flex-col overflow-hidden"
-          >
-            <div
-              class="relative w-full aspect-[16/9] overflow-hidden bg-[#1a1a1a] border-b border-white/10"
-            >
-              <img
-                src="공기사.webp"
-                alt="Media Image"
-                class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-              />
-            </div>
-            <div class="p-6 flex flex-col flex-grow">
-              <p class="font-sans text-xs text-brand-gold mb-4 tracking-wider">
-                DIRECTORIAL DEBUT
-              </p>
-              <h4
-                class="font-serif text-lg mb-4 group-hover:text-brand-gold transition-colors leading-snug flex-grow"
-              >
-                천만 영화 프로듀서에서 신인 감독으로… 이지승의 뚝심 《공정사회》
-              </h4>
-              <p
-                class="font-sans text-sm text-brand-muted font-light leading-relaxed mb-6 line-clamp-3"
-              >
-                대형 상업영화 '해운대'의 프로듀서로 활약했던 그가 메가폰을
-                잡았다. 5천만 원의 저예산과 단 9회 차라는 척박한 촬영 조건
-                속에서도 영화적 완성도를 끌어올리며 강렬한 사회적 메시지를 던진
-                감독 데뷔 스토리.
               </p>
               <span
                 class="font-sans text-xs text-brand-light/50 tracking-widest uppercase group-hover:text-brand-light transition-colors mt-auto"
@@ -3973,11 +4094,166 @@
         const a = e.target.closest("a[href]");
         if (!a || !window.gtag) return;
         const href = a.getAttribute("href");
-        const where = a.closest("#navbar") ? "nav" : a.closest("#hero") ? "hero" : a.closest("#next-class") ? "band" : a.closest("#sticky-apply") ? "sticky" : a.closest("#academy") ? "workshop" : a.closest("footer") ? "footer" : "page";
+        const where = a.closest("#bp") ? "press_popup" : a.closest("#navbar") ? "nav" : a.closest("#hero") ? "hero" : a.closest("#next-class") ? "band" : a.closest("#sticky-apply") ? "sticky" : a.closest("#academy") ? "workshop" : a.closest("footer") ? "footer" : "page";
         if (/linktr\.ee|forms\.gle|docs\.google\.com\/forms/.test(href)) gtag("event", "apply_click", { location: where, link_url: href });
         else if (/instagram\.com/.test(href)) gtag("event", "instagram_click", { location: where });
         else if (/youtube\.com|youtu\.be/.test(href)) gtag("event", "youtube_click", { location: where });
       });
+    </script>
+    <!-- 보도 기사 팝업: 스포츠조선 2026-12-25 (2027-01-31까지) -->
+    <script>
+// 보도 기사 팝업 (스포츠조선 2026-12-25). 기사 본문은 원문 그대로.
+// 웹: 감독 영상이 다 열린 뒤 첫 화면 오른쪽에 카드로. 첫 화면 내용은 왼쪽으로 비켜 서고, 카드는 첫 화면에 붙어 있어 스크롤하면 같이 올라감.
+// 폰: 오프닝이 끝난 뒤 아래에서 시트로. 위쪽 30%는 남김.
+// 닫기·×·Esc: 이 탭에서는 다시 안 뜸. "오늘 하루 보지 않기": 24시간 안 뜸. UNTIL이 지나면 저절로 안 뜸.
+(function () {
+  var A = {"title": "이지승 감독, 영화 인재 발굴·육성 나선다…'하이컨셉픽쳐스 워크샵' 개설", "reporter": "안소윤 기자", "date": "2026-12-25", "url": "https://www.sportschosun.com/entertainment/2026-12-25/202612250100144570010855", "content": ["영화감독이자 프로듀서인 이지승 감독이 실전 영화제작교육을 중심으로 하는 '하이컨셉픽쳐스 워크샵'을 개설한다.", "'하이컨셉픽쳐스 워크샵'은 영화감독을 꿈꾸는 사람들을 비롯해 영화제작에 관심 있는 일반인, 비전공자, 직장인 등 영화교육을 받고자 하는 다양한 사람들을 대상으로 한다.", "기존의 이론 중심 영화교육에서 나아가 이야기 개발과 시나리오 작성, 영화연출, 배우와의 협업, 촬영 및 후반작업을 거쳐 자신의 이야기를 실제 단편영화로 완성하는 것을 목표로 한다.", "특히 AI를 활용한 영상 제작이 빠르게 확산되는 상황에서 실사 영화제작을 통해 경험할 수 있는 연출 교육의 중요성에 주목, 예측할 수 없는 배우의 감정, 촬영 현장에서 발생하는 변수, 타인과의 협업 과정에서 끊임없이 선택하고 책임지는 경험이 영화연출 교육의 중요한 부분이라는 교육 철학을 바탕으로 한다.", "또한 단순히 카메라 사용법이나 영상 제작 기술을 습득하는 것을 넘어 왜 이 장면을 찍어야 하는지, 왜 이 대사가 필요한지, 왜 이 이야기를 영화로 만들어야 하는지를 고민하는 과정에 중점을 둔다.", "워크숍 총괄을 담당할 이지승 감독은 한양대학교에서 영화연출을 전공하고 미국 뉴욕대학교(NYU)에서 영화학 석사학위를 취득했다. 영화 '해운대' 등의 제작에 참여했으며, 할리우드 영화 '어벤져스: 에이지 오브 울트론'의 한국 촬영 프로듀서를 맡았다. 장편영화 '공정사회', '섬. 사라진 사람들' 등을 연출했으며, 2009년부터 2021년까지 한국영화아카데미(KAFA)에서 영화교육에 참여했다.", "'하이컨셉픽쳐스 워크샵'은 감독 입문반, 감독 고급반, 장편 준비반, 프로듀서반, 배우작품반, 배우반등 총 6개의 교육과정을 운영한다.", "영화제작을 처음 시작하는 입문자부터 영화제 출품을 준비하는 창작자, 장편영화 데뷔를 준비하는 신인 감독, 필모그래피가 필요한 배우까지 교육 대상에 따른 맞춤형 실전교육을 제공한다. 또한 완성작의 배급 및 영화제 출품 지원, 포털 사이트 작품 등록, 우수작의 옴니버스 장편영화 프로젝트 참여 등 교육 이후의 영화 활동까지 지원한다.", "'하이컨셉픽쳐스 워크샵'은 2027년 1월 첫째 주 개강을 앞두고 있으며, 자세한 교육과정 및 수강 신청은 하이컨셉픽쳐스 공식 홈페이지를 통해 확인할 수 있다."]};
+  var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdHlw72tSIOhrxBj22HjPMzvwzlWi1sMqtTPsggptynfUnPhw/viewform?usp=send_form";
+  var KEY = "hcp-bp-sportschosun-1225", UNTIL = "2027-01-31T23:59:59+09:00";
+  try {
+    if (sessionStorage.getItem(KEY) === "closed") return;
+    if (+localStorage.getItem(KEY) > Date.now()) return;
+  } catch (e) {}
+  if (Date.now() > Date.parse(UNTIL)) return;
+  var hero = document.getElementById("hero");
+  if (!hero) return;
+  var isWeb = function () { return window.matchMedia("(min-width: 768px)").matches; };
+  var track = function (name) { if (window.gtag) window.gtag("event", name, { outlet: "sportschosun" }); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var date = A.date.replace(/-/g, ".");
+
+  var el = document.createElement("div");
+  el.id = "bp"; el.hidden = true;
+  el.setAttribute("role", "dialog"); el.setAttribute("aria-labelledby", "bp-h");
+  el.innerHTML =
+    '<div class="bp-scrim"></div>' +
+    '<section class="bp-box" tabindex="-1">' +
+      '<button class="bp-x" type="button" aria-label="기사 닫기"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button>' +
+      '<div class="bp-scroll">' +
+        '<div class="bp-head">' +
+          '<p class="bp-meta"><b>스포츠조선</b><span>' + date + '</span><span>' + esc(A.reporter) + '</span></p>' +
+          '<h2 class="bp-h" id="bp-h">' + esc(A.title).replace("발굴·육성", '<span class="bp-nw">발굴·육성</span>').replace("&#39;하이컨셉픽쳐스 워크샵&#39;", '<span class="bp-nw">&#39;하이컨셉픽쳐스 워크샵&#39;</span>').replace("'하이컨셉픽쳐스 워크샵'", '<span class="bp-nw">\'하이컨셉픽쳐스 워크샵\'</span>') + '</h2>' +
+        '</div>' +
+        '<figure class="bp-fig"><img src="profile_jiseung_lee.jpg" alt="이지승 감독" decoding="async"><figcaption>사진 제공=이지승 감독</figcaption></figure>' +
+        '<div class="bp-text">' + A.content.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</div>' +
+        '<p class="bp-copy">출처: 스포츠조선 ' + esc(A.reporter) + ' ' + date + '. 이 기사의 저작권은 스포츠조선에 있습니다.</p>' +
+      '</div>' +
+      '<div class="bp-foot"><div class="bp-acts">' +
+        '<a class="bp-src" href="' + A.url + '" target="_blank" rel="noopener">기사 원문 보기<svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>' +
+        '<a class="bp-cta" href="' + FORM + '" target="_blank" rel="noopener">워크샵 신청</a>' +
+      '</div></div>' +
+      '<div class="bp-bar">' +
+        '<button type="button" class="bp-today"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="9" cy="9" r="7.6"/><path d="M5.6 9.2l2.3 2.3 4.5-4.7" stroke-linecap="round" stroke-linejoin="round"/></svg>오늘 하루 보지 않기</button>' +
+        '<button type="button" class="bp-close">닫기</button>' +
+      '</div>' +
+    '</section>';
+  var box = el.querySelector(".bp-box"), sc = el.querySelector(".bp-scroll");
+  sc.addEventListener("scroll", function () { box.classList.toggle("is-down", sc.scrollTop > 8); }, { passive: true });
+
+  // 자리 잡기
+  // 웹(1024px 이상): 카드는 오른쪽 끝에서 24~32px, 위 끝은 영상 틀 바깥선, 아래 끝은 신청 버튼 줄 아래선에 맞춤.
+  //   첫 화면 내용(영상·문구·버튼)은 카드 왼쪽 남는 자리 가운데로 비켜 섬. 아무것도 가리지 않음.
+  //   자리가 모자라면 내용을 살짝(최소 0.84배) 줄이고, 그래도 안 되면 시트로.
+  // 폰·좁은 창: 아래 시트
+  var hc = hero.querySelector(".hero-content"), mode = "";
+  function lbox(e) {   // #hero 기준 자리 (transform 무시)
+    var x = 0, y = 0, n = e;
+    while (n && n !== hero) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return n === hero ? { l: x, t: y, r: x + e.offsetWidth, b: y + e.offsetHeight } : null;
+  }
+  function fitCard() {
+    var vw = hero.clientWidth;
+    if (!hc || vw < 1024) return null;
+    var L = 1e9, Rr = -1e9, T = 1e9, B = -1e9;
+    [].forEach.call(hero.querySelectorAll("#reel-web .rv-box, #reel-web .br, .hero-tagline, .hero-sub, .hero-next, .hero-btns"), function (e) {
+      if (!e.offsetWidth && !e.offsetHeight) return;
+      var b = lbox(e); if (!b) return;
+      L = Math.min(L, b.l); Rr = Math.max(Rr, b.r); T = Math.min(T, b.t); B = Math.max(B, b.b);
+    });
+    if (Rr < L) return null;
+    var W = Rr - L, ox = (L + Rr) / 2, oy = (T + B) / 2, R = vw >= 1360 ? 32 : 24, G = 48;
+    var sizes = vw >= 1500 ? [420, 400, 380, 360, 340] : [400, 380, 360, 340];
+    for (var i = 0; i < sizes.length; i++) {
+      var cw = sizes[i], cl = vw - R - cw;
+      if (Rr + G <= cl) return { cw: cw, R: R, s: 1, dx: 0, top: T, bot: B, ox: ox, oy: oy };
+      var s = Math.min(1, (cl - 2 * G) / W);
+      if (s >= 0.84) return { cw: cw, R: R, s: s, dx: cl / 2 - ox, top: oy - (oy - T) * s, bot: oy + (B - oy) * s, ox: ox, oy: oy };
+    }
+    return null;
+  }
+  function layout() {
+    var f = isWeb() ? fitCard() : null, m = f ? "card" : "sheet";
+    if (m !== mode) {
+      (m === "card" ? hero : document.body).appendChild(el);
+      el.classList.remove("m-card", "m-sheet"); el.classList.add("m-" + m); mode = m;
+    }
+    var on = el.classList.contains("is-in");
+    if (f) {
+      var hb = lbox(hc), px = function (v) { return Math.round(v) + "px"; };
+      hero.style.setProperty("--bp-dx", px(f.dx));
+      hero.style.setProperty("--bp-s", String(Math.round(f.s * 1000) / 1000));
+      hero.style.setProperty("--bp-ox", px(f.ox - hb.l));
+      hero.style.setProperty("--bp-oy", px(f.oy - hb.t));
+      el.style.setProperty("--bp-top", px(f.top));
+      el.style.setProperty("--bp-h", px(f.bot - f.top));
+      el.style.setProperty("--bp-w", px(f.cw));
+      el.style.setProperty("--bp-r", px(f.R));
+    }
+    hero.classList.toggle("bp-room", !!f && on);
+    el.setAttribute("aria-modal", String(m === "sheet"));
+    document.documentElement.style.overflow = m === "sheet" && on ? "hidden" : "";
+  }
+  var raf = 0;
+  window.addEventListener("resize", function () { if (el.isConnected) { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); } });
+
+  var opener = null;
+  function open() {
+    opener = document.activeElement;
+    layout(); el.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      el.classList.add("is-in"); layout();
+      if (mode === "sheet") box.focus({ preventScroll: true });
+    }); });
+    track("press_pop_open");
+  }
+  function close(how) {
+    if (!el.classList.contains("is-in")) return;
+    try {
+      if (how === "today") localStorage.setItem(KEY, String(Date.now() + 864e5));
+      else sessionStorage.setItem(KEY, "closed");
+    } catch (e) {}
+    el.classList.add("is-out"); el.classList.remove("is-in");
+    hero.classList.remove("bp-room");
+    document.documentElement.style.overflow = "";
+    track(how === "today" ? "press_pop_today" : "press_pop_close");
+    setTimeout(function () { el.remove(); if (mode === "sheet" && opener && opener.focus) opener.focus({ preventScroll: true }); }, 650);
+  }
+  el.querySelector(".bp-x").addEventListener("click", function () { close("x"); });
+  el.querySelector(".bp-close").addEventListener("click", function () { close("close"); });
+  el.querySelector(".bp-today").addEventListener("click", function () { close("today"); });
+  el.querySelector(".bp-scrim").addEventListener("click", function () { if (mode === "sheet") close("scrim"); });
+  el.querySelector(".bp-src").addEventListener("click", function () { track("press_pop_source"); });
+  el.querySelector(".bp-cta").addEventListener("click", function () { track("press_pop_apply"); });
+  document.addEventListener("keydown", function (e) {
+    if (!el.isConnected || !el.classList.contains("is-in")) return;
+    if (e.key === "Escape") { close("esc"); return; }
+    if (e.key === "Tab" && mode === "sheet") {   // 시트 안에서만 맴돌게
+      var f = [].slice.call(box.querySelectorAll("a[href], button")), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // 웹: 감독 영상이 열리고 첫 화면이 보일 때(스크롤을 내려 둔 상태면 다시 올라올 때) 뜸. 폰: 오프닝이 끝나면 뜸.
+  var t0 = Date.now();
+  (function wait() {
+    var reel = document.getElementById("reel-web"), web = isWeb();
+    var ready = web ? !!(reel && reel.classList.contains("is-open")) || Date.now() - t0 > 25000 : !document.getElementById("intro-overlay") || Date.now() - t0 > 25000;
+    if (ready && (!web || window.scrollY < hero.offsetHeight * 0.4)) setTimeout(open, web ? 1400 : 900);
+    else setTimeout(wait, 250);
+  })();
+})();
+
     </script>
   </body>
 </html>

@@ -544,4 +544,15 @@ for i, it in enumerate(items):
         page("%s | %s | 하이컨셉픽쳐스 언론 보도" % (it.get("title"), it.get("outlet")), desc, durl, ld, view,
              ogtype="article", extra_js=BACK_JS, noindex=True))
 
+# ---------------------------------------------------------------- 사이트맵
+# /press/ 의 lastmod 를 가장 최근 기사 날짜로 맞춘다 (매주 자동 업데이트 때 같이 바뀜, 다시 돌려도 그대로)
+SITEMAP = os.path.join(ROOT, "sitemap.xml")
+newest = max((it.get("date") or "") for it in items)
+if os.path.exists(SITEMAP) and re.match(r"\d{4}-\d{2}-\d{2}$", newest) and not os.environ.get("PRESS_DATA"):
+    sm = open(SITEMAP, encoding="utf-8").read()
+    sm2 = re.sub(r"(<loc>%s/press/</loc>\s*<lastmod>)[^<]*(</lastmod>)" % re.escape(SITE), r"\g<1>%s\2" % newest, sm)
+    if sm2 != sm:
+        open(SITEMAP, "w", encoding="utf-8").write(sm2)
+        print("사이트맵 /press/ 날짜를 %s 로 바꿨습니다." % newest)
+
 print("목록 1개, 상세 %d개를 만들었습니다." % total)

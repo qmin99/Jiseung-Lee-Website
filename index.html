@@ -2819,6 +2819,8 @@
           method="POST"
           class="mt-12 space-y-8 text-left font-sans text-sm"
         >
+          <!-- 접수 시각: Formspree 화면은 UTC라서 보내는 순간의 한국 시각을 같이 보냄 -->
+          <input type="hidden" name="접수 시각" id="cf-time" />
           <div class="font-serif text-[20px] md:text-[23px] font-light text-[#d8d8d8] text-center leading-[1.8] break-keep">
             <div class="dd" id="inquiry-type">
               <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="문의 유형"><span class="dd-val">워크샵 수강</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
@@ -3466,6 +3468,13 @@
           btnSpinner.classList.remove("hidden");
 
           try {
+            const cfTime = document.getElementById("cf-time");
+            if (cfTime) {
+              const p = {};
+              new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+                .formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; });
+              cfTime.value = `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} (한국 시간)`;
+            }
             const response = await fetch(contactForm.action, {
               method: "POST",
               body: new FormData(contactForm),
